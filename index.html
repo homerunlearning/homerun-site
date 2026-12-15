@@ -20,10 +20,10 @@
 :root{color-scheme:light dark;
  --bg:light-dark(#F2FCFF,#130B1C);--card:light-dark(#fff,#1E1429);--ink:light-dark(#0A1311,#F3EEF8);--muted:light-dark(#4A5552,#B9AFC6);
  --line:light-dark(#E3D6EE,#3A2C4A);--soft:light-dark(#F0E3FA,#2A1A3A);--yel:light-dark(#FFF9C7,#3A3418);
- --hh:#66BB6A;--cc:#F9DA4A;--aa:#EF5350;--wa:#1FA855;--navy:#141838;--deep:light-dark(#2A1440,#E9DDF7);--h1:light-dark(#FFF3A6,#2A2140);--h2:light-dark(#FFF9C7,#1A1228);--chip:light-dark(#fff,#241a33);
+ --hh:#66BB6A;--cc:#F9DA4A;--aa:#EF5350;--wa:#1FA855;--navy:#1C1631;--inkP:#1C1631;--pyel:#FFD24A;--ppink:#FFC4D6;--pblue:#C2E4FF;--plav:#E6E0FF;--deep:light-dark(#2A1440,#E9DDF7);--h1:light-dark(#FFF3A6,#2A2140);--h2:light-dark(#FFF9C7,#1A1228);--chip:light-dark(#fff,#241a33);
  --acc:light-dark(#7A0CC0,#C690F0);--accBg:light-dark(#7A0CC0,#8A2FD0);--hf:"Fredoka",Poppins,sans-serif;--r:28px;--bw:2.5px;--bc:light-dark(#2A1440,#5A4470);--sh:5px 5px 0 var(--bc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-body[data-world=plus]{--acc:light-dark(#4F5BD5,#AEB6F7);--accBg:light-dark(#4F5BD5,#5563E0);--hf:Poppins,sans-serif;--r:14px;--bw:1px;--bc:var(--line);--sh:0 18px 40px -26px rgba(20,24,56,.45);--bg:light-dark(#F7F8FC,#0E1024)}
+body[data-world=plus]{--acc:light-dark(#6C52E0,#B7A6FF);--accBg:#6C52E0;--hf:Poppins,sans-serif;--r:16px;--bw:2px;--bc:light-dark(#1C1631,#4A4166);--sh:4px 4px 0 light-dark(#1C1631,#05030A);--bg:light-dark(#F6F4FF,#120E20);--soft:light-dark(#ECE7FF,#2A2340);--line:light-dark(#DAD3F5,#3A3352)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;transition:background .5s}
@@ -43,7 +43,7 @@ body[data-world=plus] .btn{border-radius:10px}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .btn-p{background:var(--accBg);color:#fff}.btn-wa{background:var(--wa);color:#fff}.btn-g{background:var(--card);color:var(--acc);border:var(--bw) solid var(--bc)}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--soft);color:var(--acc)}
-body[data-world=plus] .pill{border-radius:6px}
+body[data-world=plus] .pill{border-radius:999px;background:var(--pblue);color:var(--inkP);border:1.5px solid var(--inkP)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .card{background:var(--card);border:var(--bw) solid var(--bc);border-radius:var(--r);box-shadow:var(--sh);transition:border-radius .4s,box-shadow .4s}
 .note{font-size:.8rem;color:var(--muted)}
@@ -71,7 +71,7 @@ svg .anim{transform-box:fill-box;transform-origin:center}
 body[data-world=learning] .band h2::after{content:"";display:block;width:120px;height:14px;margin-top:10px;background:var(--cc);
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M3 8 Q13 1 23 8 T43 8 T63 8 T83 8 T103 8 T117 8' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M3 8 Q13 1 23 8 T43 8 T63 8 T83 8 T103 8 T117 8' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
-body[data-world=plus] .band h2::before{content:"";display:block;width:36px;height:3px;background:var(--accBg);margin-bottom:16px;border-radius:2px}
+body[data-world=plus] .band h2::before{content:"";display:block;width:48px;height:7px;background:var(--pyel);border:2px solid var(--inkP);margin-bottom:14px;border-radius:6px}
 .base{display:none;align-items:center;gap:8px;margin-bottom:10px;padding:5px 14px 5px 8px;border-radius:999px;background:var(--deep);color:var(--bg);font:600 .85rem Fredoka,Poppins,sans-serif}
 .base i{width:16px;height:16px;background:var(--bg);transform:rotate(45deg);border-radius:3px;display:block}
 body[data-world=learning] .base{display:inline-flex}
@@ -116,9 +116,9 @@ body[data-world=plus] .bnav a{border-radius:8px}}
  <nav class="nav" aria-label="Menu">
   <a href="#programs">Program</a>
   <a href="#tutors">Tutor</a>
-  <a href="#badges"><span class="id">Lencana</span><span class="en">Badges</span></a>
+  <a href="#badges" class="wl"><span class="id">Lencana</span><span class="en">Badges</span></a>
   <a href="#price"><span class="id">Biaya</span><span class="en">Fees</span></a>
-  <a href="#exam">TOEFL · IELTS</a>
+  <a href="#exam">Exam Support</a>
   <a href="#trial" class="cta"><span class="id">Trial gratis</span><span class="en">Free trial</span></a>
  </nav>
  <button class="lang" id="lang" type="button" aria-label="Bahasa / Language">ID | EN</button>
@@ -127,19 +127,142 @@ body[data-world=plus] .bnav a{border-radius:8px}}
  <a href="#explore" data-sec="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/></svg>Program</a>
  <a href="#tutors" data-sec="tutors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Tutor</a>
  <a href="#badges" data-sec="badges" class="wl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M8 3l2 6M16 3l-2 6"/></svg><span class="id">Lencana</span><span class="en">Badges</span></a>
- <a href="#exam" data-sec="exam" class="wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 4L22 9l-10 5L2 9z"/><path d="M6 11v5q6 4 12 0v-5"/></svg>TOEFL</a>
+ <a href="#exam" data-sec="exam" class="wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 4L22 9l-10 5L2 9z"/><path d="M6 11v5q6 4 12 0v-5"/></svg>Exam</a>
  <a href="#price" data-sec="price"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg><span class="id">Biaya</span><span class="en">Fees</span></a>
  <a href="#trial" data-sec="trial" class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4 1.3 6L12 16.4 6.6 19.3l1.3-6-4.5-4 6-.7z"/></svg>Trial</a>
 </nav>
 
 
 <style>
+/* first-visit welcome */
+.ob{position:fixed;inset:0;z-index:90;display:none;background:linear-gradient(180deg,var(--h1),var(--h2));color:var(--ink);overflow:auto;transition:background .5s}
+.ob.open{display:block}
+.ob[data-w=plus]{background:var(--inkP);color:#EDE9FF}
+.ob .in{min-height:100%;max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.ob .top{display:flex;align-items:center;gap:12px;min-height:56px}
+.ob .top img{width:36px;height:36px}
+.ob .bar{flex:1;height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.ob[data-w=plus] .bar{background:rgba(255,255,255,.12)}
+.ob .bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--accBg);transition:width .45s cubic-bezier(.3,1.3,.5,1)}
+.ob[data-w=plus] .bar i{background:var(--pyel)}
+.ob .skip{border:0;background:none;color:inherit;opacity:.75;font:600 .9rem Poppins,sans-serif;min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline}
+.ob .crew{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:150px;margin:14px 0 6px}
+.ob .crew img{height:100%;animation:bob 3s ease-in-out infinite}
+.ob .crew img:nth-child(2){height:118%;animation-delay:-1s}.ob .crew img:nth-child(3){animation-delay:-2s}
+.ob .crew .pl{height:120px;width:120px;border-radius:24px;display:grid;place-items:center;background:rgba(158,169,243,.14);border:1px solid rgba(158,169,243,.35)}
+.ob .crew .pl svg{width:70px;height:70px}
+.ob h2{font:700 clamp(1.6rem,6vw,2.2rem)/1.15 Fredoka,Poppins,sans-serif;color:var(--acc);text-align:center;margin:6px 0 6px}
+.ob[data-w=plus] h2{font-family:Poppins;font-weight:600;color:#fff;letter-spacing:-.02em}
+.ob .sub{text-align:center;color:var(--muted);margin:0 0 18px}
+.ob[data-w=plus] .sub{color:#B8BDE6}
+.ob .opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ob .opts.one{grid-template-columns:minmax(0,1fr)}
+.ob .opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:64px;padding:12px 14px;border-radius:20px;border:2.5px solid var(--deep);background:var(--chip);color:var(--ink);font:600 1rem Poppins,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--deep);transition:transform .15s,box-shadow .15s;animation:pop .4s both}
+.ob .opt small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+.ob .opt img{width:40px;height:44px;flex:none;object-fit:contain}
+.ob .opt img[src*=loocy],.ob .opt img[src*=maxe]{width:50px;height:50px;margin:-4px}
+.ob .opt:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--deep)}
+.ob[data-w=plus] .opt{border:2px solid var(--plav);background:#2A2340;color:#fff;box-shadow:3px 3px 0 #6C52E0;border-radius:16px}
+.ob[data-w=plus] .opt small{color:#B8BDE6}
+.ob .back{align-self:flex-start;margin-top:16px;border:0;background:none;color:inherit;opacity:.8;font:600 .95rem Poppins,sans-serif;min-height:44px;cursor:pointer}
+.ob .match{text-align:center;padding:22px 18px;border-radius:24px;background:var(--chip);border:2.5px solid var(--deep);box-shadow:5px 5px 0 var(--deep);margin-bottom:16px;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.ob[data-w=plus] .match{background:#2A2340;border:2px solid var(--plav);box-shadow:5px 5px 0 #6C52E0;border-radius:18px}
+.ob .match b{display:block;font:700 1.7rem/1.1 Fredoka,Poppins,sans-serif;color:var(--acc);margin:4px 0 8px}
+.ob[data-w=plus] .match b{font-family:Poppins;font-weight:700;color:var(--pyel)}
+.ob .match p{margin:0;color:var(--muted);font-size:.95rem}
+.ob[data-w=plus] .match p{color:#C9CEFA}
+.ob .go{width:100%}
+.ob[data-w=plus] .go{background:var(--pyel);color:var(--inkP);border:2px solid #fff;border-radius:12px}
+@media(max-width:380px){.ob .opts{grid-template-columns:minmax(0,1fr)}}
+.again{background:none;border:0;color:inherit;text-decoration:underline;font:600 .9rem Poppins,sans-serif;cursor:pointer;min-height:44px;opacity:.85}
+</style>
+<style>
+.pp{position:fixed;inset:0;z-index:88;display:none;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.pp.open{display:block}
+.ppbar{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
+.ppbi,.ppci,.ppw{max-width:1080px;margin:0 auto;padding:0 18px}
+.ppbi{display:flex;align-items:center;gap:10px;min-height:64px}
+.ppsw{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 2px}.ppsw::-webkit-scrollbar{display:none}
+.ppsw .sep{flex:none;align-self:center;font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:0 4px 0 8px}
+.ppsw button{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;padding:3px 12px 3px 4px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 .82rem Poppins,sans-serif;cursor:pointer}
+.ppsw button img{width:34px;height:34px;object-fit:contain;border-radius:50%;background:var(--c)}
+.ppsw button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ppx{flex:none;min-height:42px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 .82rem Poppins,sans-serif;padding:0 14px;cursor:pointer;white-space:nowrap}
+.pph{background:light-dark(color-mix(in srgb,var(--c) 38%,#fff),color-mix(in srgb,var(--c) 13%,#130B1C));border-bottom:1.5px solid var(--line)}
+.pph .ppw{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);padding-top:26px;padding-bottom:26px;align-items:center}
+@media(min-width:760px){.pph .ppw{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);padding-top:40px;padding-bottom:40px}}
+.pph .mas{width:min(230px,52vw);justify-self:center;animation:bob 3.2s ease-in-out infinite;order:-1}
+@media(min-width:760px){.pph .mas{order:0;width:260px}}
+.pph h1{font:700 clamp(2rem,6.5vw,3.2rem)/1.05 var(--hf);color:var(--ink);margin:8px 0 10px}
+body[data-world=learning] .pph h1{color:var(--acc)}
+.pph .d{color:var(--ink);opacity:.85;font-size:1.02rem;margin:0 0 14px;max-width:560px}
+.ppf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:0;list-style:none;max-width:560px}
+.ppf li{background:var(--card);border:var(--bw) solid var(--bc);border-radius:14px;padding:9px 12px;font-size:.86rem;color:var(--ink);line-height:1.3}
+.ppf li small{display:block;color:var(--muted);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ppn{font-size:.88rem;color:var(--ink);opacity:.8;font-style:italic;margin:0}
+.ribbon{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:600;margin-bottom:6px;animation:pop .5s both}
+body[data-world=plus] .ribbon{background:var(--pyel);color:var(--inkP);border:2px solid var(--inkP)}
+.pps{padding:30px 0 6px}
+.pps h2{font:700 clamp(1.4rem,4vw,1.9rem)/1.15 var(--hf);color:var(--acc);margin:0 0 14px}
+.covers{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.curg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.curg>div{padding:16px 18px}
+.curg h3{font:700 1.05rem var(--hf);margin:0 0 10px;display:inline-block;background:var(--soft);color:var(--acc);padding:3px 12px;border-radius:999px}
+.curg ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.curg li b{display:block;color:var(--ink);font-size:.93rem}.curg li span{color:var(--muted);font-size:.85rem}
+.cur1 ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.cur1 li{padding:12px 14px;border-radius:14px;background:light-dark(color-mix(in srgb,var(--c) 22%,#fff),color-mix(in srgb,var(--c) 12%,#1E1429))}
+.pkg{display:grid;gap:12px}
+.pk{padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;position:relative}
+@media(min-width:700px){.pk{grid-template-columns:150px minmax(0,1fr);align-items:center}}
+.pkh b{display:block;font:700 1.3rem var(--hf);color:var(--acc)}.pkh small{color:var(--muted);font-size:.85rem}
+.pkt{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:center}
+.pkt .tg{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;justify-self:start;color:#1C1631;white-space:nowrap}
+.tg.p{background:#FFC4D6}.tg.g{background:#C2E4FF}
+.pkt .pa{background:var(--accBg);color:#fff;border-radius:12px;padding:5px 10px;text-align:center;font-weight:700;font-size:.85rem;line-height:1.1}
+.pkt .pa small{display:block;font-weight:500;font-size:.68rem;opacity:.9}
+.pkt .v{font:700 clamp(.95rem,3.4vw,1.15rem) Poppins,sans-serif;color:var(--ink);white-space:nowrap}
+.pkt .v small{display:block;font:500 .7rem Poppins,sans-serif;color:var(--muted)}
+.pkt hr{grid-column:1/-1;border:0;border-top:1px solid var(--line);margin:0}
+.pk .nw{position:absolute;top:-10px;right:14px;background:#FFD24A;color:#1C1631;border:2px solid #1C1631;border-radius:999px;font:800 .72rem Poppins,sans-serif;padding:2px 10px;transform:rotate(4deg)}
+.ent{padding:22px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.ent{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ent .tag{font:700 clamp(1.6rem,5vw,2.1rem)/1.1 var(--hf);color:var(--ink);margin:6px 0}
+.ent ul{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--ink);font-size:.93rem}
+.ent .pilot2{border:2px dashed var(--acc);border-radius:16px;padding:14px 16px;background:var(--soft)}
+.ent .pilot2 b{display:block;color:var(--acc);margin-bottom:4px}
+.inc{margin:14px 0 0;font-size:.9rem;color:var(--muted)}.inc b{color:var(--ink)}
+.why{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.why>div{padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.why i{font-style:normal;font-size:1.4rem;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--soft)}
+.why b{display:block;color:var(--ink);font-size:.95rem}.why span{color:var(--muted);font-size:.85rem}
+.oth{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.oth button{flex:0 0 min(240px,70%);scroll-snap-align:start;text-align:left;padding:14px;display:grid;grid-template-columns:56px 1fr;gap:4px 12px;align-items:center;cursor:pointer;font:inherit;color:var(--ink)}
+.oth img{grid-row:span 2;width:56px;height:56px;object-fit:contain;border-radius:16px;background:var(--c)}
+.oth b{font-size:.95rem}.oth small{color:var(--muted);font-size:.78rem}
+.oth .wtag{grid-column:1/-1;font-size:.82rem;color:var(--muted);margin-top:6px}
+.ppend{text-align:center;padding:10px 0 130px}
+.ppcta{position:fixed;left:0;right:0;bottom:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1.5px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.ppci{display:flex;gap:10px}.ppci .btn{flex:1;min-height:48px;padding:6px 12px}
+@media(min-width:760px){.ppci{justify-content:flex-end}.ppci .btn{flex:none;min-width:220px}}
+</style>
+<div class="pp" id="pp" role="dialog" aria-modal="true" aria-labelledby="ppT">
+ <div class="ppbar"><div class="ppbi"><div class="ppsw" id="ppSw" role="tablist"></div><button type="button" class="ppx" id="ppX"><span class="id">Lihat website</span><span class="en">Full site</span> ✕</button></div></div>
+ <div id="ppBody"></div>
+ <div class="ppcta"><div class="ppci"><button type="button" class="btn btn-p" id="ppBook"></button><a class="btn btn-wa" id="ppWa" target="_blank" rel="noopener"></a></div></div>
+</div>
+<div class="ob" id="ob" role="dialog" aria-modal="true" aria-labelledby="obQ"><div class="in">
+ <div class="top"><img src="images/logo-mark.png" alt=""><div class="bar"><i id="obBar"></i></div><button type="button" class="skip" id="obLang" style="text-decoration:none">ID | EN</button><button type="button" class="skip" id="obSkip"><span class="id">Lewati</span><span class="en">Skip</span></button></div>
+ <div id="obBody" style="flex:1;display:flex;flex-direction:column"></div>
+</div></div>
+<style>
 .hero{position:relative;overflow:hidden;transition:background .6s,color .6s}
 body[data-world=learning] .hero{background:linear-gradient(180deg,var(--h1) 0%,var(--h2) 100%)}
 body[data-world=plus] .hero{background:var(--navy);color:#E8EAFB}
-body[data-world=plus] .hero h1{color:#fff}body[data-world=plus] .hero .lead{color:#B8BDE6}
-body[data-world=plus] .hero .pill{background:rgba(158,169,243,.16);color:#C9CEFA}
-body[data-world=plus] .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(158,169,243,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(158,169,243,.08) 1px,transparent 1px);background-size:44px 44px;mask:radial-gradient(circle at 70% 40%,#000 0,transparent 70%)}
+body[data-world=plus] .hero h1{color:#fff}body[data-world=plus] .hero .lead{color:#CFC8EE}
+body[data-world=plus] .hero .pill{background:var(--pyel);color:var(--inkP);border-color:var(--inkP)}
+body[data-world=plus] .hero h1 .ul{background:linear-gradient(transparent 62%,#6C52E0 62%)}
+body[data-world=plus] .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(230,224,255,.13) 1.5px,transparent 1.6px);background-size:22px 22px;mask:radial-gradient(circle at 70% 45%,#000 0,transparent 75%)}
 
 .hero .wrap{position:relative;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding-block:clamp(22px,5vw,64px) clamp(46px,6vw,84px)}
 @media(max-width:879px){.scene{max-width:340px;width:88%;margin:0 auto;order:-1}}
@@ -148,6 +271,7 @@ body[data-world=plus] .hero::before{content:"";position:absolute;inset:0;backgro
 .hl{position:relative;white-space:nowrap}
 body[data-world=learning] .hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.02em;height:.32em;background:#F9DA4A;z-index:-1;border-radius:8px;transform:rotate(-1.5deg)}
 body[data-world=learning] .hero h1{isolation:isolate}
+.hlp{color:var(--pyel)}
 .scene{position:relative;aspect-ratio:1/.82}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .scene .crew{position:absolute;bottom:-4%;width:24%;transition:opacity .5s,transform .6s cubic-bezier(.3,1.5,.5,1);cursor:pointer}
@@ -160,7 +284,7 @@ body[data-world=plus] .scene .crew{opacity:0;transform:translateY(40px);pointer-
 .chips{gap:8px!important;margin-top:16px!important}
 .chip:nth-child(2){transform:rotate(1.2deg)}.chip:nth-child(3){transform:rotate(-1deg)}
 .chip b{display:block;font:700 1.3rem/1.1 Fredoka,sans-serif;color:var(--acc)}
-body[data-world=plus] .chip{background:rgba(255,255,255,.05);border:1px solid rgba(158,169,243,.25);box-shadow:none;transform:none;color:#B8BDE6;border-radius:10px}
+body[data-world=plus] .chip{background:#2A2340;border:2px solid var(--plav);box-shadow:3px 3px 0 var(--pyel);transform:none;color:#CFC8EE;border-radius:14px}
 body[data-world=plus] .chip b{font-family:Poppins;font-weight:600;color:#fff}
 .blink{animation:blink 4.5s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .hop{animation:hop 2.4s cubic-bezier(.3,0,.4,1) infinite}.hop.d2{animation-delay:.3s}.hop.d3{animation-delay:.6s}
@@ -185,7 +309,18 @@ body[data-world=plus] .chip b{font-family:Poppins;font-weight:600;color:#fff}
 @keyframes tick{0%,10%{stroke-dashoffset:30}30%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:30}}
 .glow{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.35}}
 .sceneL,.sceneP{transition:opacity .6s,transform .7s cubic-bezier(.3,1.3,.5,1)}
-body[data-world=plus] .sceneL,body[data-world=learning] .sceneP{opacity:0;transform:scale(.85) translateY(20px);pointer-events:none}
+body[data-world=plus] #badges{display:none}
+body[data-world=plus] .sceneL,body[data-world=learning] .sceneP,.sceneP{opacity:0;pointer-events:none}
+.scene .pm{position:absolute;bottom:0;width:58%;transition:opacity .5s,transform .6s cubic-bezier(.3,1.5,.5,1);cursor:pointer}
+.scene .pm.loocy{left:-2%;animation:bob 3.6s ease-in-out infinite}.scene .pm.maxe{right:-2%;bottom:8%;animation:bob 3.2s ease-in-out -1.3s infinite}
+.scene .pm.jump{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+body[data-world=learning] .scene .pm,body[data-world=learning] .scene .bub{opacity:0;transform:translateY(40px);pointer-events:none}
+.scene .bub{position:absolute;background:#fff;color:var(--inkP);border:3px solid var(--inkP);border-radius:18px;padding:6px 14px;font:700 1.4rem Poppins,sans-serif;transition:opacity .5s;animation:bob 2.6s ease-in-out infinite}
+.scene .bub::after{content:"";position:absolute;bottom:-12px;width:16px;height:16px;background:#fff;border-right:3px solid var(--inkP);border-bottom:3px solid var(--inkP)}
+.scene .bub.b1{right:6%;top:2%}.scene .bub.b1::after{left:18px;transform:rotate(45deg)}
+.scene .bub.b2{left:10%;top:12%;font-size:1.6rem;letter-spacing:3px;animation-delay:-1.2s}.scene .bub.b2::after{right:18px;transform:rotate(45deg)}
+.spark{position:absolute;width:22px;height:22px;background:var(--pyel);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:glow 2s ease-in-out infinite;transition:opacity .5s}
+body[data-world=learning] .spark{opacity:0}
 </style>
 <section class="hero" id="top">
  <div class="wrap">
@@ -193,7 +328,7 @@ body[data-world=plus] .sceneL,body[data-world=learning] .sceneP{opacity:0;transf
    <span class="pill"><span class="id">Agensi les privat terbesar di Manado</span><span class="en">Manado's largest tutoring agency</span></span>
    <h1 style="margin-top:14px">
     <span class="wl"><span class="id">Belajar itu <span class="hl">seru!</span> Dari huruf pertama sampai juara kelas.</span><span class="en">Learning is <span class="hl">fun!</span> From first letters to top of the class.</span></span>
-    <span class="wp"><span class="id">Nilai lebih tinggi. Skor tes lebih kuat. Pintu kampus terbuka.</span><span class="en">Higher grades. Stronger scores. Open doors to university.</span></span>
+    <span class="wp"><span class="id">Nilai lebih tinggi. Skor tes lebih kuat. <span class="hlp">Pintu kampus terbuka.</span></span><span class="en">Higher grades. Stronger scores. <span class="hlp">Open doors to university.</span></span></span>
    </h1>
    <p class="lead">
     <span class="wl"><span class="id">Les untuk anak 2–12 tahun: di rumah, online, atau di HomeRun StudyO.</span><span class="en">Tutoring for ages 2–12: at home, online, or at HomeRun StudyO.</span></span>
@@ -203,8 +338,9 @@ body[data-world=plus] .sceneL,body[data-world=learning] .sceneP{opacity:0;transf
     <a class="btn btn-p" href="#explore"><span class="wl"><span class="id">Ayo mulai lari!</span><span class="en">Let's start the run!</span></span><span class="wp"><span class="id">Temukan program yang tepat</span><span class="en">Find the right program</span></span></a>
     <a class="btn btn-wa" href="#trial"><span class="id">Trial gratis</span><span class="en">Free trial</span></a>
    </div>
+   <button type="button" class="again" id="obAgain"><span class="id">Bantu saya pilih program</span><span class="en">Help me choose a program</span></button>
    <div class="chips">
-    <div class="chip"><b>Rp475rb</b><span class="id">mulai dari / 8 sesi</span><span class="en">from / 8 sessions</span></div><div class="chip"><b>110+</b><span class="id">siswa aktif</span><span class="en">active students</span></div>
+    <div class="chip"><b><span class="wl">Rp475rb</span><span class="wp">Rp400rb</span></b><span class="id">mulai dari / 8 sesi</span><span class="en">from / 8 sessions</span></div><div class="chip"><b>110+</b><span class="id">siswa aktif</span><span class="en">active students</span></div>
         <div class="chip"><b>4,8/5</b><span class="id">dari 77 ulasan orang tua</span><span class="en">from 77 parent reviews</span></div>
    </div>
   </div>
@@ -236,6 +372,10 @@ body[data-world=plus] .sceneL,body[data-world=learning] .sceneP{opacity:0;transf
    </svg>
    <img class="crew c1" src="images/mascot-hero.svg" alt="Hero the bird, Homeschool Heroes mascot" data-hop>
    <img class="crew c2" src="images/mascot-champ.svg" alt="Champ the fox, Calistung Champs mascot" data-hop>
+   <img class="pm loocy" src="images/mascot-loocy.svg" alt="Loocy the red panda, HomeRun+ School Support mascot" data-hop>
+   <img class="pm maxe" src="images/mascot-maxe.svg" alt="Maxe the wolf, HomeRun+ Exam Support mascot" data-hop>
+   <span class="bub b1" aria-hidden="true">A+</span><span class="bub b2" aria-hidden="true">…</span>
+   <span class="spark" style="left:46%;top:6%" aria-hidden="true"></span><span class="spark" style="left:4%;top:58%;animation-delay:-.7s;width:16px;height:16px" aria-hidden="true"></span><span class="spark" style="right:2%;top:40%;animation-delay:-1.3s;width:14px;height:14px" aria-hidden="true"></span>
    <svg class="sceneP" viewBox="0 0 520 430" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="170" cy="200" r="110" stroke="#9EA9F3" stroke-width="1.5" opacity=".35"/>
     <g class="orbit" style="transform-box:view-box;transform-origin:170px 200px"><circle cx="170" cy="90" r="5" fill="#FCD7F7" stroke="none"/></g>
@@ -339,12 +479,14 @@ body[data-world=learning] .pcard:hover{transform:rotate(0) translateY(-6px) scal
 body[data-world=plus] .pcard:hover{transform:translateY(-3px)}
 .pcard .dot{width:64px;height:64px;border-radius:18px;background:var(--c);display:grid;place-items:center;overflow:hidden}
 .pcard .dot img{width:58px;height:64px;margin-top:10px}
+.pcard .dot img.sq{width:74px;height:74px;margin:0}
 .pcard .dot svg{width:30px;height:30px}
 body[data-world=plus] .pcard .dot{border-radius:12px}
 .pcard h3{color:var(--ink);margin:6px 0 0}
 .pcard p{color:var(--muted);font-size:.93rem;margin:0;flex:1}
 .pcard .w{position:absolute;top:18px;right:18px;font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--acc)}
 .pcard.dim{opacity:.72}
+.pcard .pdet{min-height:42px;padding:6px 14px;font-size:.88rem;margin-top:4px}
 .cmpchk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.88rem;font-weight:600;color:var(--acc);cursor:pointer}
 .cmpchk input{width:20px;height:20px;accent-color:var(--acc)}
 .new{background:#EF5350!important;color:#fff!important}
@@ -492,6 +634,7 @@ body[data-world=learning] .rv:nth-child(odd){transform:rotate(-.6deg)}body[data-
 .fgrid{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ft2{padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px}
+body[data-world=plus] .fab{border:3px solid var(--inkP);box-shadow:3px 3px 0 var(--pyel)}
 @media(max-width:600px){.ft2 h3{font-size:1rem!important}.ft2 p{font-size:.82rem!important}.ft2 .art{aspect-ratio:4/3!important}}
 body[data-world=learning] .ft2:nth-child(odd){transform:rotate(-.8deg)}body[data-world=learning] .ft2:nth-child(even){transform:rotate(.8deg)}
 .ft2 .art{aspect-ratio:16/10;border-radius:18px;background:var(--fbg);position:relative;overflow:hidden;margin-bottom:8px}
@@ -607,7 +750,7 @@ body[data-world=learning] .seg button[aria-pressed=true]{transform:rotate(-1.5de
 .step output{font-weight:700;font-size:1.2rem;min-width:24px;text-align:center}
 .res{border-radius:var(--r);padding:26px;background:var(--accBg);color:#fff;transition:background .4s,border-radius .4s;position:relative;overflow:hidden}
 body[data-world=learning] .res{border:2.5px solid var(--deep);box-shadow:5px 5px 0 var(--deep)}
-body[data-world=plus] .res{background:var(--navy)}
+body[data-world=plus] .res{background:var(--inkP);border:2px solid var(--inkP);box-shadow:5px 5px 0 #6C52E0}
 .res .big{font:700 clamp(2.3rem,6vw,3.3rem)/1 var(--hf);margin:6px 0 4px;white-space:nowrap}
 .res .big.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.06)}}
 .res dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:18px 0;font-size:.9rem}
@@ -639,7 +782,7 @@ body[data-world=plus] .res{background:var(--navy)}
    <div id="eSub" style="opacity:.9;font-size:.92rem"></div>
    <dl id="eDl"></dl>
    <a class="btn btn-wa" id="eWa" target="_blank" rel="noopener"><span class="id">Kirim ke admin lewat WhatsApp</span><span class="en">Send to admin on WhatsApp</span></a>
-   <p class="note" style="margin:12px 0 0"><span class="id">HomeRun+ dan Exam Prep: harga dikirim oleh admin.</span><span class="en">HomeRun+ and Exam Prep: prices are sent by our admin.</span></p>
+   <p class="note" style="margin:12px 0 0"><span class="id">Exam Support: kurikulum sedang disusun, harga lewat admin HomeRun+.</span><span class="en">Exam Support: curriculum in development, prices from the HomeRun+ admin.</span></p>
   </div>
  </div>
  <details class="more"><summary><span class="id">Lihat potongan harga</span><span class="en">See discounts</span></summary><div class="disc">
@@ -680,7 +823,7 @@ body[data-world=plus] input[type=text],body[data-world=plus] input[type=number],
   <div class="pl card"><i>1</i><b><span class="id">Konsultasi WhatsApp</span><span class="en">WhatsApp chat</span></b><span><span class="id">Ceritakan kebutuhan anak ke admin (06.30–23.00).</span><span class="en">Tell our admin what your child needs (6:30am–11pm).</span></span></div>
   <div class="pl card" style="animation-delay:.08s"><i>2</i><b><span class="id">Kelas percobaan gratis</span><span class="en">Free trial class</span></b><span><span class="id">30–45 menit bersama tutor, gratis.</span><span class="en">30–45 minutes with a tutor, free.</span></span></div>
   <div class="pl card" style="animation-delay:.16s"><i>3</i><b><span class="id">Tutor yang cocok</span><span class="en">The right tutor</span></b><span><span class="id">Kami pilihkan tutor, Anda pilih paket 8 atau 12 sesi.</span><span class="en">We match a tutor; you choose 8 or 12 sessions.</span></span></div>
-  <div class="pl card" style="animation-delay:.24s"><i>4</i><b><span class="id">Lencana pertama!</span><span class="en">First badge!</span></b><span><span class="id">Laporan rutin dan lencana untuk setiap kemajuan.</span><span class="en">Regular reports and a badge for every win.</span></span></div>
+  <div class="pl card wl" style="animation-delay:.24s"><i>4</i><b><span class="id">Lencana pertama!</span><span class="en">First badge!</span></b><span><span class="id">Laporan rutin dan lencana untuk setiap kemajuan.</span><span class="en">Regular reports and a badge for every win.</span></span></div><div class="pl card wp" style="animation-delay:.24s"><i>4</i><b><span class="id">Tes penempatan</span><span class="en">Placement test</span></b><span><span class="id">Level dipetakan, lalu laporan perkembangan tiap 3 bulan.</span><span class="en">We map your level, then send a progress report every 3 months.</span></span></div>
  </div>
  <h2 style="font-size:clamp(1.5rem,3.4vw,2.1rem)"><span class="id">Pesan kelas percobaan gratis</span><span class="en">Book a free trial class</span></h2>
  <div class="bk">
@@ -701,24 +844,28 @@ body[data-world=plus] input[type=text],body[data-world=plus] input[type=number],
    <div class="full"><button class="btn btn-wa" type="submit" style="width:100%"><span class="id">Kirim lewat WhatsApp</span><span class="en">Send on WhatsApp</span></button></div>
   </form>
   <div class="side card" id="side">
-   <div class="wait"><img src="images/mascot-ace.svg" alt="Ace the elephant, Afterschool Aces mascot"><p style="margin-top:12px"><b><span class="id">Isi formnya, Ace akan menyiapkan pesannya.</span><span class="en">Fill it in and Ace will get your message ready.</span></b></p><p class="note"><span class="id">Pesan WhatsApp terbuka dengan semua detail, tinggal tekan kirim.</span><span class="en">WhatsApp opens with every detail filled in. Just press send.</span></p></div>
-   <div class="done"><img src="images/mascot-champ-cheer.svg" alt=""><p style="margin-top:12px"><b><span class="id">Pesan siap! Tekan kirim di WhatsApp.</span><span class="en">Message ready! Press send in WhatsApp.</span></b></p><p class="note"><span class="id">WhatsApp tidak terbuka?</span><span class="en">WhatsApp didn't open?</span> <a id="bAgain" target="_blank" rel="noopener"><span class="id">Coba lagi</span><span class="en">Try again</span></a> · +62 851 5643 4545</p></div>
+   <div class="wait"><img class="wl" src="images/mascot-ace.svg" alt="Ace the elephant, Afterschool Aces mascot"><img class="wp" src="images/mascot-loocy.svg" alt="Loocy the red panda"><p style="margin-top:12px"><b><span class="wl"><span class="id">Isi formnya, Ace akan menyiapkan pesannya.</span><span class="en">Fill it in and Ace will get your message ready.</span></span><span class="wp"><span class="id">Isi formnya, Loocy akan menyiapkan pesannya.</span><span class="en">Fill it in and Loocy will get your message ready.</span></span></b></p><p class="note"><span class="id">Pesan WhatsApp terbuka dengan semua detail, tinggal tekan kirim.</span><span class="en">WhatsApp opens with every detail filled in. Just press send.</span></p></div>
+   <div class="done"><img class="wl" src="images/mascot-champ-cheer.svg" alt=""><img class="wp" src="images/mascot-maxe.svg" alt=""><p style="margin-top:12px"><b><span class="id">Pesan siap! Tekan kirim di WhatsApp.</span><span class="en">Message ready! Press send in WhatsApp.</span></b></p><p class="note"><span class="id">WhatsApp tidak terbuka?</span><span class="en">WhatsApp didn't open?</span> <a id="bAgain" target="_blank" rel="noopener"><span class="id">Coba lagi</span><span class="en">Try again</span></a> · +62 851 5643 4545</p></div>
   </div>
  </div>
 </div></section>
 
 <style>
-.exam{border-radius:20px;padding:clamp(20px,5vw,44px);background:var(--navy);color:#E8EAFB;display:grid;gap:28px;grid-template-columns:minmax(0,1fr);position:relative;overflow:hidden}
+.exam{border-radius:22px;padding:clamp(20px,5vw,44px);background:var(--inkP);color:#EDE9FF;border:2px solid var(--inkP);box-shadow:5px 5px 0 #6C52E0;display:grid;gap:28px;grid-template-columns:minmax(0,1fr);position:relative;overflow:hidden}
 @media(min-width:880px){.exam .top2{display:grid;gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
 .exam h2{color:#fff;font-family:Poppins;font-weight:600;letter-spacing:-.02em}
 .exam h2::after{display:none!important}
-.exam .pill{background:rgba(158,169,243,.16);color:#C9CEFA;border-radius:6px}
+.exam .pill{background:var(--pyel);color:var(--inkP);border-radius:999px;border:1.5px solid var(--inkP)}
+.exam .pilot{margin-top:16px;padding:14px 16px;border-radius:16px;border:2px dashed var(--pyel);background:rgba(255,210,74,.08);display:grid;gap:4px}.exam .pilot b{color:var(--pyel);font-size:.98rem}.exam .pilot span{font-size:.9rem;color:#CFC8EE}
+.exam .xbtn{background:var(--pyel);color:var(--inkP);border:2px solid #fff;border-radius:12px;font-family:Poppins}.exam .xbtn2{background:transparent;color:#fff;border:2px solid rgba(230,224,255,.5);border-radius:12px;font-family:Poppins}
+.exam .maxe{display:block;width:170px;margin:-10px auto 6px;animation:bob 3.2s ease-in-out infinite;pointer-events:none}
+@media(max-width:879px){.exam .maxe{width:120px;margin:0 auto 4px}}
 .picks{display:grid;gap:12px}
-.pick{background:rgba(255,255,255,.04);border-radius:12px;padding:18px;border:1.5px solid rgba(158,169,243,.3);cursor:pointer;text-align:left;font:inherit;color:#E8EAFB;transition:border-color .2s,background .2s}
-.pick[aria-pressed=true]{border-color:#FCD7F7;background:rgba(252,215,247,.08)}
+.pick{background:rgba(255,255,255,.04);border-radius:14px;padding:18px;border:2px solid rgba(230,224,255,.3);cursor:pointer;text-align:left;font:inherit;color:#E8EAFB;transition:border-color .2s,background .2s}
+.pick[aria-pressed=true]{border-color:var(--pyel);background:rgba(255,210,74,.1)}
 .pick b{font-size:1.15rem;display:block;color:#fff}.pick small{color:#B8BDE6}
 .facts{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:9px;color:#C9CEFA}
-.facts li{padding-left:24px;position:relative}.facts li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:3px;background:#FCD7F7}
+.facts li{padding-left:24px;position:relative}.facts li::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--pyel);border:2px solid #fff}
 .plan{border-top:1px solid rgba(158,169,243,.2);padding-top:26px}
 .plan h3{color:#fff;font-family:Poppins;font-weight:600;font-size:1.35rem}
 .pgrid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:14px 0 22px}
@@ -738,35 +885,38 @@ body[data-world=plus] input[type=text],body[data-world=plus] input[type=number],
  <div class="exam">
   <div class="top2">
    <div>
-    <span class="pill">HomeRun+ Exam Prep · <span class="id">Pilot Januari 2027</span><span class="en">January 2027 pilot</span></span>
-    <h2 style="margin-top:14px"><span class="id">Persiapan TOEFL ITP dan IELTS, dipimpin langsung oleh Ms. Wulan</span><span class="en">TOEFL ITP and IELTS prep, led by Ms. Wulan herself</span></h2>
+    <span class="pill">HomeRun+ Exam Support · <span class="id">Baru</span><span class="en">New</span></span>
+    <h2 style="margin-top:14px"><span class="id">IELTS, TOEFL, Olimpiade & tes masuk kuliah</span><span class="en">IELTS, TOEFL, Olympiads & university entrance tests</span></h2>
     <ul class="facts">
-     <li><span class="id">Mulai 4 Januari 2027, 3 sesi per minggu</span><span class="en">Starts 4 January 2027, 3 sessions a week</span></li>
-     <li><span class="id">Kelas grup kecil di HomeRun StudyO</span><span class="en">Small group classes at HomeRun StudyO</span></li>
-     <li><span class="id">Tes penempatan singkat di awal, simulasi tes di akhir</span><span class="en">A short placement test first, a full practice test at the end</span></li>
-     <li><span class="id">Kursi pilot terbatas dengan harga khusus</span><span class="en">Limited pilot seats at a special price</span></li>
+     <li><span class="id">Tes penempatan di awal, simulasi tes dan feedback terarah</span><span class="en">A placement test first, then mock tests and focused feedback</span></li>
+     <li><span class="id">Full English / dwibahasa, 60–75 menit per sesi</span><span class="en">Full English / bilingual, 60–75 minutes a session</span></li>
+     <li><span class="id">Target skor belum tercapai? Potongan 50% untuk siklus berikutnya</span><span class="en">Missed your target score? 50% off your next cycle</span></li>
+     <li><span class="id">Kurikulum sedang kami susun. Harga lewat admin HomeRun+</span><span class="en">Curriculum in development. Prices from the HomeRun+ admin</span></li>
     </ul>
+    <div class="pilot"><b><span class="id">Pilot TOEFL ITP & IELTS · mulai 4 Januari 2027</span><span class="en">TOEFL ITP & IELTS pilot · starts 4 January 2027</span></b><span><span class="id">Dipimpin langsung oleh Ms. Wulan. 3 sesi per minggu, grup kecil di StudyO, kursi terbatas.</span><span class="en">Led by Ms. Wulan herself. 3 sessions a week, small groups at StudyO, limited seats.</span></span></div>
+    <div class="row" style="margin-top:14px;gap:10px"><button type="button" class="btn xbtn" data-pp="exam"><span class="id">Lihat detail program</span><span class="en">See program details</span></button><a class="btn xbtn2" data-wax target="_blank" rel="noopener"><span class="id">Hubungi admin untuk harga</span><span class="en">Contact admin for pricing</span></a></div>
    </div>
+   <div><img class="maxe" src="images/mascot-maxe.svg" alt="Maxe the wolf, HomeRun+ Exam Prep mascot">
    <div class="picks" role="group" aria-label="Exam">
     <button type="button" class="pick" data-x="TOEFL ITP" aria-pressed="true"><b>TOEFL ITP</b><small><span class="id">Untuk syarat kelulusan & beasiswa dalam negeri</span><span class="en">For graduation requirements & local scholarships</span></small></button>
     <button type="button" class="pick" data-x="IELTS Academic" aria-pressed="false"><b>IELTS Academic</b><small><span class="id">Untuk kuliah dan beasiswa luar negeri</span><span class="en">For study and scholarships abroad</span></small></button>
-   </div>
+   </div></div>
   </div>
-  <details class="plan more" style="margin-top:0"><summary style="background:rgba(255,255,255,.06);color:#FCD7F7;border-color:rgba(158,169,243,.35)"><span class="id">Rencanakan skor targetmu</span><span class="en">Plan your target score</span></summary><div>
+  <details class="plan more" style="margin-top:0"><summary style="background:rgba(255,255,255,.06);color:var(--pyel);border-color:rgba(230,224,255,.4)"><span class="id">Rencanakan skor targetmu</span><span class="en">Plan your target score</span></summary><div>
    <div class="pgrid2">
     <div><label for="pNow"><span class="id">Skor sekarang (perkiraan)</span><span class="en">Current score (estimate)</span></label><select id="pNow"></select></div>
     <div><label for="pGoal"><span class="id">Skor target</span><span class="en">Target score</span></label><select id="pGoal"></select></div>
     <div><label for="pDate"><span class="id">Tanggal tes</span><span class="en">Test date</span></label><input type="date" id="pDate" min="2027-01-11"></div>
    </div>
    <div id="pOut"></div>
-   <a class="btn" id="xWa" target="_blank" rel="noopener" style="margin-top:8px;background:#FCD7F7;color:#141838;border-radius:10px;box-shadow:none;font-family:Poppins;font-size:.98rem"><span class="id">Daftar pilot dengan rencana ini</span><span class="en">Join the pilot with this plan</span></a>
+   <a class="btn" id="xWa" target="_blank" rel="noopener" style="margin-top:8px;background:var(--pyel);color:var(--inkP);border:2px solid #fff;border-radius:12px;box-shadow:none;font-family:Poppins;font-size:.98rem"><span class="id">Daftar pilot dengan rencana ini</span><span class="en">Join the pilot with this plan</span></a>
   </div></details>
  </div>
 </div></section>
 
 <style>
 .ft{position:relative;background:var(--accBg);color:#fff;padding:60px 0 calc(220px + env(safe-area-inset-bottom));transition:background .5s}
-body[data-world=plus] .ft{background:var(--navy);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+body[data-world=plus] .ft{background:var(--inkP);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .ft .g{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .ft a{color:#fff}.ft h3{color:#fff}.ft p{opacity:.88;margin:0 0 6px}
 .ftwave{position:absolute;top:-1px;left:0;width:100%;height:36px;display:none}
@@ -780,7 +930,7 @@ body[data-world=learning] .fab{border:3px solid var(--deep);animation:bob 3s eas
  <svg class="ftwave" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V16 Q1380 36 1320 16 T1200 16 T1080 16 T960 16 T840 16 T720 16 T600 16 T480 16 T360 16 T240 16 T120 16 T0 16Z" fill="var(--bg)"/></svg>
  <div class="wrap g">
  <div><h3>HomeRun Learning · HomeRun+</h3><p><span class="id">Les privat, pendampingan belajar dan persiapan tes di Manado sejak 2023.</span><span class="en">Tutoring, learning support and test prep in Manado since 2023.</span></p><p><a href="blog.html">Blog</a></p></div>
- <div><h3><span class="id">Hubungi kami</span><span class="en">Get in touch</span></h3><p><a data-wa target="_blank" rel="noopener">WhatsApp +62 851 5643 4545</a></p><p><a href="https://instagram.com/homerunlearning.mdo" target="_blank" rel="noopener">Instagram @homerunlearning.mdo</a></p><p>Manado, Sulawesi Utara</p></div>
+ <div><h3><span class="id">Hubungi kami</span><span class="en">Get in touch</span></h3><p><a data-wa target="_blank" rel="noopener"><span class="wl">WhatsApp +62 851 5643 4545</span><span class="wp">WhatsApp +62 851 6766 2554</span></a></p><p class="wl"><a href="https://instagram.com/homerunlearning.mdo" target="_blank" rel="noopener">Instagram @homerunlearning.mdo</a></p><p class="wp"><a href="https://instagram.com/homerunplus.mdo" target="_blank" rel="noopener">Instagram @homerunplus.mdo</a></p><p class="wp"><a href="mailto:plus@homerunedu.com">plus@homerunedu.com</a></p><p>Manado, Sulawesi Utara</p></div>
  <div><h3>HomeRun StudyO</h3><p><span class="id">Senin–Sabtu, 10.00–18.00</span><span class="en">Monday–Saturday, 10am–6pm</span></p><p><span class="id">Admin WhatsApp: setiap hari 06.30–23.00</span><span class="en">WhatsApp admin: daily 6:30am–11pm</span></p></div>
 </div></footer>
 <a class="fab" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
@@ -788,7 +938,7 @@ body[data-world=learning] .fab{border:3px solid var(--deep);animation:bob 3s eas
 <script>
 {
 /* ====== EDIT HERE ====== */
-const WA="6285156434545";
+const WA="6285156434545", WA_PLUS="6285167662554";
 const REG=100000, REF=50000, SIB=0.15;
 /* Official prices per student (Parent's Guidebook pricelist). P = personal 1-on-1, G = group 2–4 */
 const PRICES={
@@ -796,31 +946,46 @@ const PRICES={
  studyo:{hh:{P8:1050000,P12:1450000,G8:550000,G12:750000}, cc:{P8:1100000,P12:1500000,G8:575000,G12:775000}, aa:{P8:1200000,P12:1600000,G8:600000,G12:800000}},
  online:{hh:{P8:675000,G8:475000}, cc:{P8:725000,G8:525000}, aa:{P8:775000,G8:575000}}
 };
+/* HomeRun+ Math-Lit Support (HomeRun+ Guidebook 2026). Exam Support: no public prices yet, contact admin */
+Object.assign(PRICES.home,{plus:{P8:1350000,P12:1950000,G8:825000,G12:1150000}});Object.assign(PRICES.studyo,{plus:{P8:1150000,P12:1700000,G8:625000,G12:900000}});Object.assign(PRICES.online,{plus:{P8:750000,G8:400000}});
 const BADGES={"hh":[{"t":"Phonics","lv":[[1,["Identifies all letters (upper and lowercase)","Recognizes beginning sounds in words","Blends sounds to form syllables or words"]],[2,["Identifies and isolates letter sounds (beginning, middle, end) in words","Segments and blends sounds to read CVC words","Memorizes and recognizes 25 Sight Words"]],[3,["Reads complex phonetic patterns","Decodes multisyllabic words","Applies advanced phonics rules in reading"]]]},{"t":"Vocabulary","lv":[[1,["Names 50 common vocabulary in English (colors, shapes, animals, objects)","Answers questions in English without guidance","Initiates or engages in conversations in English"]],[2,["Uses 100+ vocabulary words in context","Constructs complex sentences in English","Participates in detailed conversations"]],[3,["Masters advanced vocabulary (200+ words)","Uses idiomatic expressions appropriately","Demonstrates fluent conversational skills"]]]},{"t":"Numbers","lv":[[1,["Counts and recognizes numbers up to 20","Orders and compares numbers (more/less)","Solves addition up to 10"]],[2,["Recognizes and counts numbers up to 100","Performs addition and subtraction with regrouping","Understands place value concepts"]],[3,["Solves multi-step word problems","Works with fractions and decimals","Applies mathematical reasoning skills"]]]},{"t":"Motoric","lv":[[1,["Grips & uses pencil, scissor, and glue properly","Traces lines properly without help","Writes down first name without tracing or guidance"]],[2,["Writes letters and numbers with proper formation","Uses scissors and glue with precision","Completes detailed drawing and coloring tasks"]],[3,["Demonstrates advanced fine motor control","Writes paragraphs with consistent handwriting","Creates detailed artwork independently"]]]}],"cc":[{"t":"Reading","lv":[[1,["Mengeja dan membaca suku kata (ba, ci, fu, dll.)","Membaca kata dengan 2-3 suku kata","Membaca kata dengan suku kata tertutup tanpa eja"]],[2,["Membaca kalimat kompleks dengan lancar","Memahami teks bacaan tingkat menengah","Menjawab pertanyaan pemahaman dengan tepat"]],[3,["Membaca teks panjang dengan pemahaman mendalam","Menganalisis isi bacaan","Menceritakan kembali dengan detail"]],[4,["Reads short CVC passages fluently","Answers comprehension questions correctly","Reads and comprehends longer text passages using complex phonics","Demonstrates advanced reading strategies"]],[5,["Reads complex texts with full comprehension","Analyzes literary elements","Makes inferences and connections","Demonstrates critical reading skills"]]]},{"t":"Membaca","lv":[[1,["Mengenal huruf dan bunyi dasar","Membaca kata sederhana","Memahami kalimat pendek"]],[2,["Membaca paragraf pendek dengan lancar","Memahami isi bacaan sederhana","Menjawab pertanyaan dasar tentang teks"]],[3,["Membaca teks kompleks dengan pemahaman","Menganalisis struktur teks","Membuat kesimpulan dari bacaan"]],[4,["Membaca kalimat pendek tanpa mengeja","Memahami teks pendek","Menjawab pertanyaan tentang teks dengan benar","Menunjukkan kelancaran membaca"]],[5,["Membaca teks advanced dengan lancar","Memahami makna tersirat","Menganalisis gaya bahasa","Mendemonstrasikan pemahaman mendalam"]]]},{"t":"Math","lv":[[1,["Recognizes and counts numbers up to 100","Adds and subtracts up to 20 without help","Adds and subtracts 2-digit numbers with regrouping"]],[2,["Performs multi-digit addition and subtraction","Understands multiplication and division basics","Solves simple word problems","Works with basic geometric shapes"]],[3,["Masters advanced arithmetic operations","Works with fractions, decimals, and percentages","Solves complex word problems","Applies mathematical concepts to real situations"]]]},{"t":"Writing","lv":[[1,["Writes down all letters (upper and lowercase) properly without tracing","Writes and spells words correctly without guidance","Writes full sentences using proper punctuations and correct spellings"]],[2,["Writes complete sentences with proper grammar","Uses punctuation correctly","Organizes ideas in paragraph form","Demonstrates improved spelling accuracy"]],[3,["Writes multi-paragraph compositions","Uses advanced vocabulary and sentence structures","Demonstrates mastery of writing conventions","Creates engaging and well-organized texts"]]]}],"aa":[{"t":"Speaking","lv":[[1,["Uses basic vocabulary to greet, answer questions and describe objects","Explain simple events and ask questions using simple grammar","Initiate conversations, explain ideas, and narrate stories with details"]],[2,["Speaks with improved fluency and confidence","Uses varied vocabulary in conversations","Explains ideas clearly and coherently","Participates actively in group discussions"]],[3,["Delivers presentations with confidence","Uses advanced vocabulary and expressions","Engages in complex discussions","Demonstrates mastery of spoken English"]]]},{"t":"Grammar","lv":[[1,["Uses all forms of simple tenses in various contexts properly","Uses all forms of continuous tenses in various contexts properly","Uses all forms of perfect tenses in various contexts properly"]],[2,["Uses intermediate grammar structures correctly","Constructs compound and complex sentences","Applies grammar rules in various contexts","Demonstrates improved accuracy in speech and writing"]],[3,["Masters advanced grammar structures","Uses sophisticated sentence patterns","Applies complex grammar rules accurately","Demonstrates native-like grammar usage"]]]},{"t":"Writing","lv":[[1,["Writes simple sentences using conjunctions without spelling errors","Writes a short paragraph using adjectives and adverbs"]],[2,["Writes well-developed paragraphs","Uses transitional words and phrases","Demonstrates improved organization","Shows creativity in writing expression"]],[3,["Writes sophisticated essays and compositions","Uses advanced writing techniques","Demonstrates mastery of writing process","Creates engaging and polished written works"]]]},{"t":"Number Sense & Operations","byGrade":{"1":[[1,["Count and write numbers up to 100","Recognize number patterns and sequences","Understand place value concepts"]],[2,["Add and subtract numbers within 20","Use various strategies for computation","Solve simple word problems"]],[3,["Compare numbers using greater than and less than","Order numbers from smallest to largest","Use comparison symbols correctly"]]],"2":[[1,["Add and subtract within 100 with and without regrouping","Use multiple strategies for computation","Check answers for reasonableness"]],[2,["Identify even and odd numbers","Understand number properties","Apply even/odd concepts to problem solving"]],[3,["Solve basic multiplication as repeated addition","Understand multiplication concepts","Use arrays and groups to multiply"]]],"3":[[1,["Multiply and divide numbers up to 10 × 10","Master basic multiplication and division facts","Use efficient computation strategies"]],[2,["Compare fractions with like denominators","Understand fraction relationships","Order fractions from least to greatest"]],[3,["Add and subtract fractions with like denominators","Perform fraction operations accurately","Solve fraction word problems"]]],"4":[[1,["Multiply up to 2-digit numbers by 1-digit numbers","Use standard multiplication algorithms","Apply multiplication to real-world problems"]],[2,["Divide up to 3-digit numbers by 1-digit numbers","Use long division strategies","Interpret remainders appropriately"]],[3,["Add and subtract fractions with denominators of 10 or 100","Work with decimal fractions","Convert between fractions and decimals"]]],"5":[[1,["Perform all operations with decimals to hundredths","Add, subtract, multiply, and divide decimals","Apply decimal operations to real situations"]],[2,["Multiply and divide fractions by whole numbers","Use visual models for fraction operations","Solve fraction computation problems"]],[3,["Solve multi-step problems with fractions and decimals","Apply multiple operations in sequence","Use order of operations correctly"]]],"6":[[1,["Add and subtract fractions with unlike denominators","Find common denominators for fraction operations","Solve complex fraction problems"]],[2,["Solve problems involving ratios, rates, and percentages","Apply proportional reasoning","Work with equivalent ratios and rates"]],[3,["Perform mixed operations with fractions and decimals","Apply order of operations with rational numbers","Solve multi-step computational problems"]]]}},{"t":"Algebraic Thinking","byGrade":{"1":[[1,["Recognize and extend simple patterns","Identify repeating sequences","Create basic patterns using objects or numbers"]],[2,["Understand equality in simple equations (e.g., 2 + 3 = 5)","Recognize balanced equations","Use the equal sign correctly"]],[3,["Solve for unknowns in basic addition/subtraction (e.g., __ + 2 = 5)","Find missing numbers in equations","Use problem-solving strategies"]]],"2":[[1,["Describe growing patterns (e.g., 2, 4, 6…)","Identify pattern rules","Extend numerical sequences"]],[2,["Write simple equations for word problems","Translate situations into mathematical expressions","Use symbols to represent operations"]],[3,["Solve for unknowns in basic multiplication/division","Find missing factors and quotients","Apply inverse operations"]]],"3":[[1,["Represent patterns using tables or charts","Organize pattern data systematically","Identify relationships in data"]],[2,["Solve one-step equations involving addition or subtraction","Find unknown values in equations","Check solutions for accuracy"]],[3,["Use symbols to represent variables in equations","Understand algebraic notation","Write expressions with variables"]]],"4":[[1,["Use properties of operations to simplify equations","Apply commutative and associative properties","Simplify mathematical expressions"]],[2,["Solve two-step equations involving all operations","Use inverse operations systematically","Check solutions in original equations"]],[3,["Represent real-world problems with algebraic expressions","Translate word problems into mathematical language","Create equations from problem situations"]]],"5":[[1,["Solve multi-step equations with fractions and decimals","Work with complex algebraic expressions","Apply multiple solution strategies"]],[2,["Analyze relationships between variables using graphs","Interpret coordinate graphs","Identify patterns in graphical data"]],[3,["Understand functions using input-output tables","Identify function rules and patterns","Create and extend function tables"]]],"6":[[1,["Solve equations with exponents","Apply rules of exponents","Work with exponential expressions"]],[2,["Represent inequalities and solve them on a number line","Graph inequality solutions","Interpret inequality relationships"]],[3,["Solve real-world problems using algebraic expressions","Model situations with algebraic equations","Apply algebraic thinking to practical problems"]]]}},{"t":"Geometry & Spatial Sense","byGrade":{"1":[[1,["Identify basic 2D shapes and 3D objects","Name common geometric shapes","Recognize shapes in everyday objects"]],[2,["Sort shapes and objects based on size and edges","Compare and classify geometric figures","Describe shape attributes"]],[3,["Understand spatial relationships like above, below, and next to","Use positional vocabulary correctly","Navigate and describe locations"]]],"2":[[1,["Identify sides, vertices, and edges of shapes and objects","Count geometric attributes accurately","Describe shape characteristics"]],[2,["Recognize symmetry in simple shapes","Identify lines of symmetry","Create symmetrical designs"]],[3,["Perform flips, slides, and turns of shapes","Understand geometric transformations","Predict results of shape movements"]]],"3":[[1,["Classify 2D shapes based on sides and angles","Identify polygon characteristics","Sort shapes by geometric properties"]],[2,["Calculate the perimeter of simple shapes","Measure and add side lengths","Apply perimeter formulas"]],[3,["Identify angles as right, acute, or obtuse","Classify angles by measurement","Recognize angles in geometric figures"]]],"4":[[1,["Measure and classify angles (right, acute, obtuse)","Use protractors to measure angles","Identify angle types in geometric figures"]],[2,["Calculate the area and perimeter of rectangles","Apply area and perimeter formulas","Solve measurement problems"]],[3,["Identify symmetrical shapes and classify triangles","Recognize different types of symmetry","Classify triangles by sides and angles"]]],"5":[[1,["Calculate the area of triangles and parallelograms","Apply area formulas for different shapes","Solve area measurement problems"]],[2,["Classify quadrilaterals by properties","Identify characteristics of four-sided figures","Use geometric properties for classification"]],[3,["Calculate the volume of rectangular prisms","Apply volume formulas","Solve three-dimensional measurement problems"]]],"6":[[1,["Plot points and identify relationships on a coordinate plane","Use coordinate geometry concepts","Analyze geometric relationships using coordinates"]],[2,["Calculate the surface area and volume of prisms and cylinders","Apply three-dimensional measurement formulas","Solve complex geometry problems"]],[3,["Perform transformations (translations, rotations, reflections)","Apply geometric transformations systematically","Analyze effects of transformations on figures"]]]}},{"t":"Data Management & Probability","byGrade":{"1":[[1,["Collect and organize data using tally marks","Count and record information systematically","Create simple data displays"]],[2,["Read and interpret bar graphs and picture graphs","Answer questions about data displays","Compare information from graphs"]],[3,["Predict outcomes of simple events","Understand basic probability concepts","Use terms like certain, possible, and impossible"]]],"2":[[1,["Create simple bar graphs and picture graphs","Organize data in visual displays","Choose appropriate graph types"]],[2,["Compare data in graphs to answer questions","Analyze information from data displays","Draw conclusions from data"]],[3,["Understand basic probability terms like \"likely\" and \"unlikely\"","Make predictions about events","Use probability vocabulary correctly"]]],"3":[[1,["Collect and organize data in line plots and bar graphs","Create appropriate data displays","Choose suitable graph formats"]],[2,["Compare data sets to draw conclusions","Analyze multiple data sources","Make inferences from data"]],[3,["Conduct simple probability experiments","Record and analyze experimental results","Compare theoretical and experimental probability"]]],"4":[[1,["Create and analyze line graphs","Display data showing change over time","Interpret trends in line graphs"]],[2,["Find mean, median, and mode for small data sets","Calculate measures of central tendency","Compare different statistical measures"]],[3,["Explore probability using fractions (e.g., 1/2, 1/4)","Express probability as fractions","Calculate simple probability ratios"]]],"5":[[1,["Create and interpret pie charts and double bar graphs","Display data using multiple graph types","Choose appropriate data representations"]],[2,["Calculate probabilities using fractions or percentages","Express probability in different formats","Solve probability problems"]],[3,["Analyze data using mean, median, and mode","Apply statistical measures to data analysis","Draw conclusions from statistical information"]]],"6":[[1,["Conduct experiments and calculate theoretical probabilities","Compare experimental and theoretical results","Design and analyze probability experiments"]],[2,["Analyze scatter plots for relationships","Identify correlation patterns in data","Make predictions from scatter plot data"]],[3,["Solve real-world problems using statistics and probability","Apply statistical concepts to practical situations","Make data-driven decisions and predictions"]]]}}]};
 
 const P=[
  {k:"hh",w:"learning",c:"#66BB6A",n:"Homeschool Heroes",m:"hero",mn:"Hero",min:2,max:3,
   age:{id:"Usia 2–3",en:"Ages 2–3"},stage:{id:"Balita & prasekolah",en:"Toddler & preschool"},
   d:{id:"Persiapan sebelum TK: huruf, angka, kosakata, dan motorik halus, untuk anak yang belum pernah belajar formal.",en:"School preparation: letters, numbers, vocabulary and fine motor skills, for children who haven't had formal lessons yet."},
-  focus:{id:"Literasi, matematika awal, kosakata, motorik",en:"Literacy, early maths, vocabulary, motor skills"},len:{id:"45–60 menit",en:"45–60 min"},lang:{id:"Dwibahasa",en:"Bilingual"}},
+  focus:{id:"Literasi, matematika awal, kosakata, motorik",en:"Literacy, early maths, vocabulary, motor skills"},len:{id:"45–60 menit",en:"45–60 min"},lang:{id:"Dwibahasa",en:"Bilingual"},
+  suit:{id:"Paling cocok untuk anak yang belum punya dasar dan belum pernah belajar secara formal.",en:"Best for children who haven't had formal lessons or basic knowledge yet."},
+  cur:[{it:[[{id:"Literasi",en:"Literacy"},{id:"Alfabet, mengeja nama, kesadaran fonem, bunyi",en:"Alphabet, name spelling, phonemic awareness, sounds"}],[{id:"Matematika awal",en:"Early maths"},{id:"Angka, bentuk, pola, perbandingan, ukuran",en:"Numbers, shapes, patterns, comparison, measurement"}],[{id:"Kosakata",en:"Vocabulary"},{id:"Warna, keluarga, hewan, benda, emosi, salam",en:"Colours, family, animals, objects, emotions, greetings"}],[{id:"Motorik",en:"Motor skills"},{id:"Sensorik, koordinasi, gunting & tempel, pra-menulis",en:"Sensory play, coordination, cut & paste, pre-writing"}]]}]},
  {k:"cc",w:"learning",c:"#F9DA4A",n:"Calistung Champs",m:"champ",mn:"Champ",min:4,max:6,
   age:{id:"Usia 4–6",en:"Ages 4–6"},stage:{id:"TK, persiapan SD",en:"Kindergarten, getting ready for primary"},
   d:{id:"Membaca, menulis, dan berhitung dalam Bahasa Indonesia dan Inggris, untuk anak yang bersiap masuk SD atau baru kelas 1.",en:"Reading, writing and counting in Indonesian and English, for children getting ready for primary school or just in grade 1."},
-  focus:{id:"English reading, baca B. Indonesia, matematika, menulis",en:"English reading, Indonesian reading, maths, writing"},len:{id:"60 menit",en:"60 min"},lang:{id:"Dwibahasa / full English",en:"Bilingual / full English"}},
+  focus:{id:"English reading, baca B. Indonesia, matematika, menulis",en:"English reading, Indonesian reading, maths, writing"},len:{id:"60 menit",en:"60 min"},lang:{id:"Dwibahasa / full English",en:"Bilingual / full English"},
+  suit:{id:"Paling cocok untuk anak yang bersiap masuk SD atau baru masuk kelas 1.",en:"Best for children getting ready for primary school or just starting grade 1."},
+  cur:[{it:[["English Reading",{id:"Phonics, blending, CVC & sight words, digraf",en:"Phonics, blending sounds, CVC & sight words, digraphs"}],["Baca B. Indonesia",{id:"Foniks, 2 & 3 suku kata, suku kata tertutup (KVK), diftong",en:"Phonics, 2 & 3 syllable words, closed syllables (KVK), diphthongs"}],[{id:"Matematika",en:"Maths"},{id:"Angka 1–100, tambah & kurang, number bonds, jam",en:"Numbers 1–100, adding & subtracting, number bonds, telling time"}],[{id:"Menulis",en:"Writing"},{id:"Mengeja nama, bentuk huruf, huruf kapital & tanda baca",en:"Name spelling, letter forms, capitals & punctuation"}]]}]},
  {k:"aa",w:"learning",c:"#EF5350",n:"Afterschool Aces",m:"ace",mn:"Ace",min:6,max:12,
   age:{id:"Usia 6–12",en:"Ages 6–12"},stage:{id:"SD",en:"Elementary school"},
   d:{id:"Pendampingan akademik lengkap: PR, persiapan ujian, Bahasa Inggris, Matematika, IPA, dan pelajaran lain.",en:"Full academic guidance: homework, exam prep, English, maths, science and other subjects."},
-  focus:{id:"Inggris, Matematika, IPA, pelajaran lain",en:"English, maths, science, other subjects"},len:{id:"60 menit",en:"60 min"},lang:{id:"Dwibahasa / full English",en:"Bilingual / full English"}},
- {k:"plus",w:"plus",c:"#9EA9F3",n:"HomeRun+ School Support",min:13,max:22,
-  age:{id:"SMP – kuliah",en:"Middle school – university"},stage:{id:"SMP, SMA, mahasiswa",en:"Middle school, high school, university"},
-  d:{id:"Bahasa Inggris dan Matematika bersama tutor spesialis, untuk nilai sekolah dan persiapan Olimpiade.",en:"English and maths with specialist tutors, for school grades and Olympiad prep."},
-  focus:{id:"Bahasa Inggris, Matematika, Olimpiade",en:"English, maths, Olympiad"},len:{id:"Tanya admin",en:"Ask our admin"},lang:{id:"Inggris / Indonesia",en:"English / Indonesian"},
-  ico:'<path d="M12 4L22 9l-10 5L2 9z" fill="#fff"/><path d="M6 11v4q6 4 12 0v-4" fill="#fff" opacity=".8"/>'},
- {k:"exam",w:"plus",c:"#E9A5DF",n:"HomeRun+ Exam Prep",min:15,max:22,isNew:1,
-  age:{id:"SMA – kuliah",en:"High school – university"},stage:{id:"Calon mahasiswa & pelamar beasiswa",en:"Future students & scholarship applicants"},
-  d:{id:"Persiapan TOEFL ITP dan IELTS Academic, bertahap per level. Pilot dimulai Januari 2027.",en:"TOEFL ITP and IELTS Academic prep, step by step through levels. Pilot starts January 2027."},
-  focus:{id:"TOEFL ITP, IELTS Academic",en:"TOEFL ITP, IELTS Academic"},len:{id:"3× seminggu",en:"3× a week"},lang:{id:"Inggris",en:"English"},
-  ico:'<rect x="4" y="5" width="16" height="12" rx="4" fill="#fff"/><path d="M8 17l-1 4 5-4" fill="#fff"/>'}
+  focus:{id:"Inggris, Matematika, IPA, pelajaran lain",en:"English, maths, science, other subjects"},len:{id:"60 menit",en:"60 min"},lang:{id:"Dwibahasa / full English",en:"Bilingual / full English"},
+  suit:{id:"Paling cocok untuk anak SD yang ingin nilainya naik dan butuh bantuan PR.",en:"Best for primary school children who want better grades and homework support."},
+  cur:[{it:[[{id:"Bahasa Inggris",en:"English"},{id:"Kosakata, grammar, berbicara, menulis, membaca",en:"Vocabulary, grammar, speaking, writing, reading"}],[{id:"Matematika",en:"Maths"},{id:"Tambah, kurang, kali, bagi, aljabar",en:"Adding, subtracting, multiplying, dividing, algebra"}],[{id:"IPA",en:"Science"},{id:"Siklus hidup, cuaca, tata surya, energi, materi",en:"Life cycles, weather, the solar system, energy, materials"}],[{id:"Lainnya",en:"Other subjects"},{id:"B. Indonesia, PKn, komputer, Pendidikan Agama Kristen, ejaan",en:"Bahasa Indonesia, civics, computers, Bible studies, spelling"}]]}]},
+ {k:"plus",w:"plus",c:"#C2E4FF",n:"Math-Lit Support",m:"loocy",mn:"Loocy",min:13,max:18,
+  age:{id:"SMP – SMA",en:"Middle – high school"},stage:{id:"SMP & SMA",en:"Middle & high school"},
+  d:{id:"Pendampingan Matematika dan Bahasa Inggris supaya siswa menguasai pelajaran sekolah, ujian, dan keterampilan dasar dengan mudah.",en:"Focused support in maths and English so students master schoolwork, exams and core skills with ease."},
+  focus:{id:"Matematika & Bahasa Inggris",en:"Maths & English"},len:{id:"60–75 menit",en:"60–75 min"},lang:{id:"Dwibahasa",en:"Bilingual"},
+  suit:{id:"Paling cocok untuk siswa SMP dan SMA yang ingin nilai sekolah naik dan dasar yang kuat.",en:"Best for middle and high school students who want better grades and strong foundations."},
+  cur:[{h:{id:"Matematika",en:"Maths"},it:[["Numbers & Algebra",{id:"Pecahan, persen, persamaan, fungsi",en:"Fractions, percentages, equations, functions"}],["Geometry & Measurement",{id:"Sudut, luas, volume, geometri koordinat",en:"Angles, area, volume, coordinate geometry"}],["Trigonometry",{id:"Sinus, kosinus, tangen, soal segitiga",en:"Sine, cosine, tangent, triangle problems"}],["Statistics & Probability",{id:"Data, grafik, rata-rata, peluang",en:"Data, graphs, averages, probability"}],["Mathematical Reasoning",{id:"Logika, teka-teki, pemecahan masalah",en:"Logic, puzzles, problem-solving"}]]},
+   {h:{id:"Bahasa Inggris",en:"English"},it:[["Reading Comprehension",{id:"Ide pokok, detail, inferensi, meringkas",en:"Main idea, details, inference, summarising"}],["Author's Purpose & Point of View",{id:"Nada, gaya, sudut pandang, perbandingan",en:"Tone, style, perspective, comparison"}],["Vocabulary & Language Awareness",{id:"Petunjuk konteks, tata bahasa, pilihan kata",en:"Context clues, grammar, word choice"}],["Figurative & Literary Language",{id:"Idiom, metafora, simbolisme, citraan",en:"Idioms, metaphors, symbolism, imagery"}],["Critical Reading & Text Analysis",{id:"Argumen, bukti, struktur, kritik",en:"Argument, evidence, structure, critique"}]]}],
+  ico:'<path d="M12 4L22 9l-10 5L2 9z" fill="#fff"/>'},
+ {k:"exam",w:"plus",c:"#FFC4D6",n:"Exam Support",m:"maxe",mn:"Maxe",min:15,max:22,isNew:1,
+  age:{id:"SMA & persiapan ujian",en:"High school & exam prep"},stage:{id:"SMA, calon mahasiswa, pejuang beasiswa",en:"High school, future university students, scholarship applicants"},
+  d:{id:"Persiapan terarah untuk ujian penting: IELTS, TOEFL, Olimpiade Matematika, dan tes masuk kuliah, bersama tutor ahli.",en:"Goal-driven prep for high-stakes exams: IELTS, TOEFL, Maths Olympiads and university entrance tests, with expert tutors."},
+  focus:{id:"Tes Matematika & Bahasa Inggris",en:"Maths & English tests"},len:{id:"60–75 menit",en:"60–75 min"},lang:{id:"Full English / dwibahasa",en:"Full English / bilingual"},
+  suit:{id:"Paling cocok untuk siswa yang punya target skor atau ujian penting di depan mata.",en:"Best for students with a target score or a big exam coming up."},
+  covers:["IELTS","TOEFL",{id:"Olimpiade",en:"Olympiads"},{id:"Tes masuk kuliah",en:"University entrance tests"}],
+  cur:[{h:{id:"Bahasa Inggris",en:"English"},it:[["Academic Reading & Listening",{id:"Teks dan audio akademik",en:"Academic texts and audio"}],["Essay Writing & Grammar Precision",{id:"Esai terstruktur, tata bahasa tepat",en:"Structured essays, accurate grammar"}],["Speaking Fluency & Pronunciation",{id:"Lancar dan jelas saat berbicara",en:"Clear, confident speaking"}],["Vocabulary for Academic Contexts",{id:"Kosakata untuk tes dan kuliah",en:"Words for tests and university"}]]},
+   {h:{id:"Matematika",en:"Maths"},it:[["Quantitative Reasoning",{id:"Penalaran angka",en:"Reasoning with numbers"}],["Data Interpretation",{id:"Membaca tabel dan grafik",en:"Reading tables and graphs"}],["Logic & Problem-Solving",{id:"Strategi soal sulit",en:"Strategies for hard questions"}],["Advanced Algebra & Geometry",{id:"Penerapan tingkat lanjut",en:"Advanced applications"}]]}],
+  ico:'<rect x="4" y="5" width="16" height="12" rx="4" fill="#fff"/>'}
 ];
 const SPEC={"Primary to Advanced Math":["Matematika SD–lanjut","Primary to advanced maths"],"English Fluency":["Kelancaran bahasa Inggris","English fluency"],"Membaca B. Indonesia":["Membaca B. Indonesia","Indonesian reading"],"Early Language & Vocabulary":["Bahasa & kosakata awal","Early language & vocabulary"],"Bilingual Reading":["Membaca dwibahasa","Bilingual reading"],"English Reading":["Membaca bahasa Inggris","English reading"],"Basic Math Concepts":["Konsep dasar matematika","Basic maths"],"Fine Motor & Writing Skills":["Motorik halus & menulis","Fine motor & writing"],"Social & Communication Skills":["Sosial & komunikasi","Social & communication"],"Computing & IT":["Komputer & IT","Computing & IT"]};
 const TUT=[
@@ -849,7 +1014,8 @@ const L=()=>document.documentElement.lang;
 const tx=o=>typeof o==="string"?o:o[L()];
 const T=o=>typeof o==="string"?o:`<span class="id">${o.id}</span><span class="en">${o.en}</span>`;
 const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
-const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+const wa=(m,w)=>`https://wa.me/${(w||W())==="plus"?WA_PLUS:WA}?text=${encodeURIComponent(m)}`;
+function updWa(){$$("[data-wa]").forEach(a=>a.href=wa(L()==="id"?"Halo HomeRun, saya ingin bertanya tentang program les.":"Hello HomeRun, I'd like to ask about your programs."))}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store=(k,v)=>{try{v===undefined?v=localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}return v};
 const W=()=>document.body.dataset.world;
@@ -865,7 +1031,8 @@ function setWorld(w,quiet){
  $$(".sw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));
  $("#logoTxt").textContent=w==="plus"?"HomeRun+":"HomeRun Learning";
  if(!quiet)store("world",w);
- renderPrograms();renderGrow();
+ renderPrograms();renderGrow();updWa();
+ try{const pw=P.find(p=>p.k===est.prog).w;if(pw!==w){est.prog=w==="plus"?"plus":"cc";renderEst()}}catch(e){}
 }
 $$(".sw button").forEach(b=>b.onclick=()=>{setWorld(b.dataset.w);const a=+age.value;if(b.dataset.w==="plus"&&a<13)age.value=16;if(b.dataset.w==="learning"&&a>=13)age.value=5;renderAge()});
 $("#lang").onclick=()=>{document.documentElement.lang=L()==="id"?"en":"id";store("lang",L());refresh()};
@@ -883,13 +1050,15 @@ function renderGrow(){
    <path d="M44 166 h62 l-8 32 h-46z" fill="#EF5350" stroke="#2A1440" stroke-width="3" stroke-linejoin="round"/><rect x="40" y="160" width="70" height="12" rx="5" fill="#F27A78" stroke="#2A1440" stroke-width="3"/></svg>`;
  }else{
   const lvl=a<=15?1:a<=18?2:a<=20?3:4, labs=[["SMP","Middle"],["SMA","High"],["Kuliah","Uni"],["Global","Abroad"]];
-  let s="";for(let i=0;i<4;i++){const on=i<lvl,x=8+i*34,y=170-(i+1)*32;s+=`<rect x="${x}" y="${y}" width="34" height="${170-y}" fill="${on?"var(--acc)":"var(--line)"}" opacity="${on?1-i*.12:1}" rx="3"/><text x="${x+17}" y="186" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" fill="var(--muted)">${labs[i][L()==="id"?0:1]}</text>`}
+  let s="";for(let i=0;i<4;i++){const on=i<lvl,x=8+i*34,y=170-(i+1)*32;s+=`<rect x="${x}" y="${y}" width="34" height="${170-y}" fill="${on?"#8A72F7":"var(--line)"}" stroke="${on?"#1C1631":"none"}" stroke-width="2" opacity="${on?1-i*.1:1}" rx="4"/><text x="${x+17}" y="186" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" fill="var(--muted)">${labs[i][L()==="id"?0:1]}</text>`}
   const fx=8+(lvl-1)*34+17, fy=170-lvl*32;
-  g.innerHTML=`<svg viewBox="0 0 150 200" fill="none">${s}<g class="hop anim"><path d="M${fx} ${fy} V${fy-34}" stroke="var(--ink)" stroke-width="2"/><path d="M${fx} ${fy-34} l20 7 -20 7z" fill="#E9A5DF"/></g></svg>`;
+  const mm=a>=15?"maxe":"loocy";
+  g.innerHTML=`<svg viewBox="0 0 150 200" fill="none">${s}</svg><img src="images/mascot-${mm}.svg" alt="" style="position:absolute;width:58%;height:auto;inset:auto;left:${(fx/150*100-29).toFixed(1)}%;top:${((fy-62)/200*100).toFixed(1)}%;animation:bob 3s ease-in-out infinite">`;
  }
 }
 function stageOf(a){if(a<=3)return{id:"Balita",en:"Toddler"};if(a<=6)return{id:"TK / awal SD",en:"Kindergarten / early primary"};if(a<=12)return{id:"SD",en:"Elementary school"};if(a<=15)return{id:"SMP",en:"Middle school"};if(a<=18)return{id:"SMA",en:"High school"};return{id:"Mahasiswa",en:"University"}}
-const icon=p=>p.m?`<img src="images/mascot-${p.m}.svg" alt="">`:`<svg viewBox="0 0 24 24">${p.ico}</svg>`;
+const PLUSM=["loocy","maxe"];
+const icon=p=>p.m?`<img src="images/mascot-${p.m}.svg" alt=""${PLUSM.includes(p.m)?' class="sq"':""}>`:`<svg viewBox="0 0 24 24">${p.ico}</svg>`;
 function fromPrice(p){const x=PRICES.online[p.k];return x?rp(x.G8):null}
 function renderAge(){
  const a=+age.value, lab=a>=22?"22+":a;
@@ -899,9 +1068,9 @@ function renderAge(){
  $("#match").innerHTML=m.map(p=>`<div class="mcard card" style="--c:${p.c}"><div class="row" style="justify-content:space-between"><span class="pill">${T(p.age)}</span>${p.isNew?`<span class="pill new">${T({id:"Baru",en:"New"})}</span>`:p.mn?`<span class="pill">${T({id:"Maskot: "+p.mn,en:"Mascot: "+p.mn})}</span>`:""}</div>
   <h3 style="margin-top:10px">${p.n}</h3><p style="color:var(--muted)">${T(p.d)}</p>
   <div class="row"><a class="btn btn-p" href="#trial" data-book="${p.k}">${T({id:"Pesan trial gratis",en:"Book a free trial"})}</a>
-  <a class="btn btn-g" href="${PRICES.home[p.k]?"#price":"#exam"}" data-pick="${p.k}">${PRICES.home[p.k]?T({id:"Lihat biaya",en:"See fees"}):T({id:"Lihat pilot",en:"See the pilot"})}</a></div></div>`).join("");
+  <button type="button" class="btn btn-g" data-pp="${p.k}">${T({id:"Detail & biaya",en:"Details & fees"})}</button></div></div>`).join("");
  const w=a>=13?"plus":"learning"; if(W()!==w)setWorld(w,true); else renderGrow();
- $$("#match [data-pick]").forEach(b=>b.onclick=()=>{if(PRICES.home[b.dataset.pick]){est.prog=b.dataset.pick;renderEst()}});
+ $$("#match [data-pp]").forEach(b=>b.onclick=()=>ppOpen(b.dataset.pp));
  $$("#match [data-book]").forEach(b=>b.onclick=()=>{bk.prog=b.dataset.book;$("#bAge").value=a<22?a:"";renderBook()});
 }
 age.oninput=renderAge;
@@ -914,7 +1083,9 @@ function renderPrograms(){
   <span class="w ${p.isNew?"new":""}">${p.isNew?T({id:"Baru",en:"New"}):p.w==="plus"?"Plus":"Learning"}</span>
   <div class="dot">${icon(p)}</div>
   <h3>${p.n}</h3><span class="pill" style="align-self:flex-start">${T(p.age)}</span><p>${T(p.d)}</p>
+  <button type="button" class="btn btn-g pdet" data-pp="${p.k}">${T({id:"Lihat detail & biaya",en:"Details & fees"})}</button>
   <label class="cmpchk"><input type="checkbox" data-c="${p.k}" ${cmp.includes(p.k)?"checked":""}>${T({id:"Bandingkan",en:"Compare"})}</label></article>`).join("");
+ $$("#pgrid [data-pp]").forEach(b=>b.onclick=()=>ppOpen(b.dataset.pp));
  $$("#pgrid [data-c]").forEach(c=>c.onchange=()=>{const k=c.dataset.c;
   if(c.checked){cmp.push(k);if(cmp.length>3)cmp.shift()}else cmp=cmp.filter(x=>x!==k);
   renderPrograms();renderCmp()});
@@ -922,9 +1093,9 @@ function renderPrograms(){
 function renderCmp(){
  const s=cmp.map(k=>P.find(p=>p.k===k));
  if(!s.length){$("#cmp").innerHTML=`<div class="empty">${T({id:"Centang program di atas untuk membandingkan.",en:"Tick programs above to compare them."})}</div>`;return}
- const pr=(p,f,c)=>PRICES[f][p.k]?rp(PRICES[f][p.k][c]):T({id:"Tanya admin",en:"Ask admin"});
+ const pr=(p,f,c)=>PRICES[f][p.k]?rp(PRICES[f][p.k][c]):T({id:"Hubungi admin",en:"Contact admin"});
  const rows=[[{id:"Usia",en:"Ages"},p=>T(p.age)],[{id:"Tahap",en:"Stage"},p=>T(p.stage)],[{id:"Fokus",en:"Focus"},p=>T(p.focus)],[{id:"Durasi sesi",en:"Session"},p=>T(p.len)],[{id:"Bahasa",en:"Language"},p=>T(p.lang)],
-  [{id:"Format",en:"Formats"},p=>p.k==="exam"?T({id:"Grup di StudyO",en:"Group at StudyO"}):p.k==="plus"?T({id:"Tanya admin",en:"Ask admin"}):T({id:"Privat, grup, saudara · rumah, StudyO, atau online",en:"Private, group, siblings · home, StudyO or online"})],
+  [{id:"Format",en:"Formats"},p=>p.k==="exam"?T({id:"Hubungi admin",en:"Contact admin"}):T({id:"Privat, grup, saudara · rumah, StudyO, atau online",en:"Private, group, siblings · home, StudyO or online"})],
   [{id:"Privat di rumah (8 sesi)",en:"Private at home (8 sessions)"},p=>pr(p,"home","P8"),1],[{id:"Grup di StudyO (8 sesi)",en:"Group at StudyO (8 sessions)"},p=>pr(p,"studyo","G8"),1],[{id:"Online privat (8 sesi)",en:"Online private (8 sessions)"},p=>pr(p,"online","P8"),1]];
  $("#cmp").innerHTML=`<table><thead><tr><th></th>${s.map(p=>`<th style="--c:${p.c}"><span class="sw2"></span>${p.n}</th>`).join("")}</tr></thead>
   <tbody>${rows.map(([h,f,n])=>`<tr><th>${T(h)}</th>${s.map(p=>`<td${n?' class="num"':""}>${f(p)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
@@ -932,7 +1103,7 @@ function renderCmp(){
 
 /* formats */
 const FMT={home:[{id:"Tutor datang ke rumah sesuai jadwal keluarga (biaya transport sudah termasuk)",en:"Your tutor comes to your home on your family's schedule (transport included)"},{id:"Anak belajar di lingkungan yang sudah familiar",en:"Your child learns somewhere familiar"},{id:"Tutor cadangan jika tutor utama berhalangan mendadak",en:"A backup tutor if the main tutor can't make it at short notice"},{id:"Laporan setiap sesi dan asesmen setiap 3 bulan",en:"Reports after every session and an assessment every 3 months"}],
- online:[{id:"Belajar lewat Google Meet, privat atau grup",en:"Lessons on Google Meet, private or group"},{id:"Fleksibel untuk keluarga yang sibuk atau di luar Manado",en:"Flexible for busy families or families outside Manado"},{id:"Paket 8 sesi dengan harga paling hemat",en:"8-session packages at our lowest prices"},{id:"Laporan dan lencana tetap sama",en:"Same reports and badges"}],
+ online:[{id:"Belajar lewat Google Meet, privat atau grup",en:"Lessons on Google Meet, private or group"},{id:"Fleksibel untuk keluarga yang sibuk atau di luar Manado",en:"Flexible for busy families or families outside Manado"},{id:"Paket 8 sesi dengan harga paling hemat",en:"8-session packages at our lowest prices"},{id:"Laporan sesi tetap sama",en:"The same session reports"}],
  studyo:[{id:"Ruang belajar khusus di mal, buka Senin–Sabtu 10.00–18.00",en:"A dedicated learning space in a Manado mall, open Mon–Sat 10am–6pm"},{id:"Materi dan lembar kerja disiapkan admin",en:"Materials and worksheets prepared by our admin"},{id:"Pojok baca, perpustakaan mini, dan meja belajar",en:"Reading corner, mini library and study desks"},{id:"Harga lebih hemat dari kunjungan rumah",en:"Lower prices than home visits"}]};
 let fmt="home";
 function renderFmt(){$("#fmt").dataset.f=fmt;$$(".tog button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===fmt));
@@ -967,7 +1138,7 @@ function buildNodes(){
 }
 function cols(){const w=$("#jmap").clientWidth;return w>=900?6:w>=640?5:4}
 function renderBadges(){
- $("#btabs").innerHTML=P.filter(p=>p.m).map(p=>`<button type="button" data-b="${p.k}" aria-pressed="${p.k===bp}"><img src="images/mascot-${p.m}.svg" alt="">${p.n}</button>`).join("");
+ $("#btabs").innerHTML=P.filter(p=>p.m&&p.w==="learning").map(p=>`<button type="button" data-b="${p.k}" aria-pressed="${p.k===bp}"><img src="images/mascot-${p.m}.svg" alt="">${p.n}</button>`).join("");
  $$("#btabs button").forEach(b=>b.onclick=()=>{bp=b.dataset.b;renderBadges();play()});
  const p=P.find(x=>x.k===bp), hasG=BADGES[bp].some(t=>t.byGrade);
  $("#grades").innerHTML=hasG?`<span class="note" style="margin-right:4px">${T({id:"Matematika untuk kelas:",en:"Maths for grade:"})}</span>`+[1,2,3,4,5,6].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===grade}">${g}</button>`).join(""):"";
@@ -1040,7 +1211,7 @@ function renderEst(anim){
  $("#eSub").innerHTML=T({id:`${rp(base/est.pack)} per sesi per anak · ${est.pack} sesi`,en:`${rp(base/est.pack)} per session per child · ${est.pack} sessions`});
  $("#eDl").innerHTML=per.map((v,i)=>`<dt>${T({id:"Anak "+(i+1),en:"Child "+(i+1)})}${est.type==="S"&&i>0?" (−15%)":""}</dt><dd>${rp(v)}</dd>`).join("")+(reg?`<dt>${T({id:"Pendaftaran",en:"Registration"})}</dt><dd>${rp(reg)}</dd>`:"")+(ref?`<dt>${T({id:"Potongan referral",en:"Referral discount"})}</dt><dd>−${rp(ref)}</dd>`:"")+`<dt>${T({id:"Kelas percobaan",en:"Trial class"})}</dt><dd>${T({id:"Gratis",en:"Free"})}</dd>`;
  const typ=tx(OPT.type.find(x=>x[0]===est.type)[1]),fm=tx(OPT.fmt.find(x=>x[0]===est.fmt)[1]);
- $("#eWa").href=wa(L()==="id"?`Halo HomeRun! Saya sudah menghitung di website:\n• Program: ${name}\n• Tempat: ${fm}\n• Jenis kelas: ${typ}\n• Paket: ${est.pack} sesi\n• Jumlah anak: ${est.kids}\n• Perkiraan: ${rp(total)}\nBoleh dibantu jadwalkan kelas percobaan gratis?`:`Hello HomeRun! I used the fee estimator on your website:\n• Program: ${name}\n• Where: ${fm}\n• Class type: ${typ}\n• Package: ${est.pack} sessions\n• Children: ${est.kids}\n• Estimate: ${rp(total)}\nCould you help me book a free trial class?`);
+ $("#eWa").href=((m)=>wa(m,P.find(p=>p.k===est.prog).w))(L()==="id"?`Halo HomeRun! Saya sudah menghitung di website:\n• Program: ${name}\n• Tempat: ${fm}\n• Jenis kelas: ${typ}\n• Paket: ${est.pack} sesi\n• Jumlah anak: ${est.kids}\n• Perkiraan: ${rp(total)}\nBoleh dibantu jadwalkan kelas percobaan gratis?`:`Hello HomeRun! I used the fee estimator on your website:\n• Program: ${name}\n• Where: ${fm}\n• Class type: ${typ}\n• Package: ${est.pack} sessions\n• Children: ${est.kids}\n• Estimate: ${rp(total)}\nCould you help me book a free trial class?`);
 }
 $("#kMinus").onclick=()=>{est.kids=Math.max(est.type==="S"?2:1,est.kids-1);renderEst(true)};
 $("#kPlus").onclick=()=>{est.kids=Math.min(est.type==="G"?4:5,est.kids+1);renderEst(true)};
@@ -1079,7 +1250,7 @@ $("#bkForm").addEventListener("submit",e=>{
  need.forEach(([id,f])=>{const good=f($(id).value.trim());$(id).closest(".fld").classList.toggle("bad",!good);if(!good)ok=false});
  if(!bk.days.size){$("#bDaysF").classList.add("bad");ok=false}
  if(!ok){$(".fld.bad input,.fld.bad button")?.focus();return}
- const url=wa(bookMsg());$("#bAgain").href=url;$("#side").classList.add("ok");burst($("#side"),24);
+ const url=wa(bookMsg(),P.find(p=>p.k===bk.prog).w);$("#bAgain").href=url;$("#side").classList.add("ok");burst($("#side"),24);
  window.open(url,"_blank","noopener");
 });
 $$("#bkForm input").forEach(i=>i.addEventListener("input",()=>i.closest(".fld")?.classList.remove("bad")));
@@ -1113,7 +1284,7 @@ function renderPlan(){
   <p class="note" style="color:#8C92C8;margin-top:12px">${T({id:"Gambaran umum untuk pilot. Rencana akhir disusun setelah tes penempatan.",en:"A general outline for the pilot. Your final plan is set after the placement test."})}</p>`;
  }
  $("#pOut").innerHTML=html;
- $("#xWa").href=wa(L()==="id"?`Halo HomeRun! Saya ingin daftar pilot HomeRun+ Exam Prep ${ex} (mulai 4 Januari 2027).\n• Skor sekarang: ${now||"belum tahu"}\n• Target: ${goal}\n• Tanggal tes: ${dv}\nBagaimana cara ikut tes penempatan?`:`Hello HomeRun! I'd like to join the HomeRun+ Exam Prep ${ex} pilot (starting 4 January 2027).\n• Current score: ${now||"not sure"}\n• Target: ${goal}\n• Test date: ${dv}\nHow do I take the placement test?`);
+ $("#xWa").href=((m)=>wa(m,"plus"))(L()==="id"?`Halo HomeRun! Saya ingin daftar pilot HomeRun+ Exam Support ${ex} (mulai 4 Januari 2027).\n• Skor sekarang: ${now||"belum tahu"}\n• Target: ${goal}\n• Tanggal tes: ${dv}\nBagaimana cara ikut tes penempatan?`:`Hello HomeRun! I'd like to join the HomeRun+ Exam Support ${ex} pilot (starting 4 January 2027).\n• Current score: ${now||"not sure"}\n• Target: ${goal}\n• Test date: ${dv}\nHow do I take the placement test?`);
 }
 $$(".pick").forEach(b=>b.onclick=()=>{ex=b.dataset.x;$$(".pick").forEach(x=>x.setAttribute("aria-pressed",x.dataset.x===ex));fillScores();renderPlan()});
 ["#pNow","#pGoal","#pDate"].forEach(id=>$(id).addEventListener("change",renderPlan));
@@ -1146,14 +1317,142 @@ function spy(){const y=scrollY+innerHeight*.35;let cur="";for(const id of spyIds
 addEventListener("scroll",()=>requestAnimationFrame(()=>{onScroll();spy()}),{passive:true});
 addEventListener("resize",onScroll);
 
+/* first-visit welcome */
+const OB={who:null,age:null,need:null,step:0};
+const AGES=[["hh",3,{id:"2–3 tahun",en:"2–3 years"},{id:"Balita",en:"Toddler"},"hero"],["cc",5,{id:"4–6 tahun",en:"4–6 years"},{id:"TK",en:"Kindergarten"},"champ"],["aa",9,{id:"7–12 tahun",en:"7–12 years"},{id:"SD",en:"Primary school"},"ace"],
+ ["smp",14,{id:"SMP",en:"Middle school"},{id:"13–15 tahun",en:"Ages 13–15"},"loocy"],["sma",17,{id:"SMA",en:"High school"},{id:"16–18 tahun",en:"Ages 16–18"},"loocy"],["uni",20,{id:"Kuliah",en:"University"},{id:"Mahasiswa",en:"Student"},"maxe"]];
+const NEEDS={hh:[["Siap masuk TK","Ready for kindergarten",null],["Kenal huruf & angka","Letters & numbers","Membaca"],["Motorik & menulis","Motor skills & writing","Menulis"]],
+ cc:[["Belajar membaca","Learning to read","Membaca"],["Menulis","Writing","Menulis"],["Berhitung","Counting & maths","Berhitung"],["Bahasa Inggris","English","Bahasa Inggris"]],
+ aa:[["PR & pelajaran sekolah","Homework & school subjects","PR & ujian"],["Persiapan ujian","Exam prep","PR & ujian"],["Matematika","Maths","Berhitung"],["Bahasa Inggris","English","Bahasa Inggris"],["Fokus & percaya diri","Focus & confidence","Fokus & percaya diri"]],
+ smp:[["Nilai Matematika","Maths grades",null],["Nilai Bahasa Inggris","English grades",null],["Olimpiade","Olympiad","exam"]],
+ sma:[["Nilai Matematika","Maths grades",null],["Nilai Bahasa Inggris","English grades",null],["TOEFL / IELTS","TOEFL / IELTS","exam"],["Olimpiade","Olympiad","exam"],["Tes masuk kuliah","University entrance test","exam"]],
+ uni:[["TOEFL ITP (syarat lulus)","TOEFL ITP (to graduate)","exam:TOEFL ITP"],["IELTS (kuliah / beasiswa luar negeri)","IELTS (study / scholarships abroad)","exam:IELTS Academic"],["Bahasa Inggris akademik","Academic English","exam"]]};
+const ob=$("#ob");
+function obProg(){const a=AGES.find(x=>x[0]===OB.age);if(!a)return null;const n=OB.need&&String(OB.need[2]||"");if(n.startsWith("exam"))return "exam";return ["hh","cc","aa"].includes(a[0])?a[0]:"plus"}
+function obRender(){
+ const par=OB.who!=="student", st=OB.step, a=AGES.find(x=>x[0]===OB.age);
+ ob.dataset.w=(a?!["hh","cc","aa"].includes(a[0]):OB.who==="student")?"plus":"learning";
+ $("#obBar").style.width=(st/3*100)+"%";
+ let h="";
+ const crew=ob.dataset.w==="plus"?`<div class="crew"><img src="images/mascot-loocy.svg" alt=""><img src="images/mascot-maxe.svg" alt=""></div>`:`<div class="crew"><img src="images/mascot-hero.svg" alt=""><img src="images/mascot-champ.svg" alt=""><img src="images/mascot-ace.svg" alt=""></div>`;
+ if(st===0){
+  h=crew+`<h2 id="obQ">${T({id:"Halo! Siapa yang mau belajar?",en:"Hi! Who's this for?"})}</h2><p class="sub">${T({id:"3 pertanyaan singkat, kami carikan program yang pas.",en:"3 quick questions and we'll find the right program."})}</p>
+  <div class="opts one">${[["parent",{id:"Saya orang tua",en:"I'm a parent"},{id:"Mencari les untuk anak",en:"Looking for my child"}],["student",{id:"Saya pelajar / mahasiswa",en:"I'm a student"},{id:"Mencari les untuk diri sendiri",en:"Looking for myself"}]].map(([k,l,d],i)=>`<button type="button" class="opt" data-who="${k}" style="animation-delay:${i*60}ms"><span>${T(l)}<small>${T(d)}</small></span></button>`).join("")}</div>`;
+ }else if(st===1){
+  const list=par?AGES:AGES.slice(3);
+  h=crew+`<h2 id="obQ">${par?T({id:"Berapa usia anak Anda?",en:"How old is your child?"}):T({id:"Kamu sekarang di jenjang apa?",en:"What stage are you at?"})}</h2><p class="sub">${T({id:"Pilih yang paling mendekati.",en:"Pick the closest one."})}</p>
+  <div class="opts">${list.map((x,i)=>`<button type="button" class="opt" data-age="${x[0]}" style="animation-delay:${i*50}ms">${x[4]?`<img src="images/mascot-${x[4]}.svg" alt="">`:""}<span>${T(x[2])}<small>${T(x[3])}</small></span></button>`).join("")}</div>`;
+ }else if(st===2){
+  h=crew+`<h2 id="obQ">${par?T({id:"Apa yang paling dibutuhkan si kecil?",en:"What does your child need most?"}):T({id:"Apa yang paling kamu butuhkan?",en:"What do you need most?"})}</h2><p class="sub">${T({id:"Pilih satu yang paling penting.",en:"Pick the most important one."})}</p>
+  <div class="opts${NEEDS[OB.age].length>4?"":" one"}">${NEEDS[OB.age].map((n,i)=>`<button type="button" class="opt" data-need="${i}" style="animation-delay:${i*50}ms"><span>${T({id:n[0],en:n[1]})}</span></button>`).join("")}</div>`;
+ }else{
+  const k=obProg(), p=P.find(x=>x.k===k), needTxt=T({id:OB.need[0],en:OB.need[1]});
+  const big=p.m?`<div class="crew" style="height:200px"><img src="images/mascot-${p.m==="champ"?"champ-cheer":p.m}.svg" alt=""></div>`:crew;
+  h=big+`<div class="match"><span class="pill">${par?T({id:"Program untuk anak Anda",en:"Program for your child"}):T({id:"Program untukmu",en:"Your program"})}</span><b>${p.w==="plus"?"HomeRun+ ":""}${p.n}</b><p>${T(p.d)}</p><p style="margin-top:8px"><b style="display:inline;font-size:.95rem;font-family:Poppins">${T({id:"Fokus:",en:"Focus:"})}</b> ${needTxt}</p></div>
+  <button type="button" class="btn btn-p go" id="obGo">${T({id:"Lihat detail program & biaya",en:"See program details & fees"})}</button>`;
+ }
+ if(st>0)h+=`<button type="button" class="back" id="obBack">← ${T({id:"Kembali",en:"Back"})}</button>`;
+ $("#obBody").innerHTML=h;
+ $$("#obBody [data-who]").forEach(b=>b.onclick=()=>{OB.who=b.dataset.who;if(OB.who==="student"&&["hh","cc","aa"].includes(OB.age))OB.age=null;OB.step=1;obRender()});
+ $$("#obBody [data-age]").forEach(b=>b.onclick=()=>{OB.age=b.dataset.age;OB.need=null;OB.step=2;obRender()});
+ $$("#obBody [data-need]").forEach(b=>b.onclick=()=>{OB.need=NEEDS[OB.age][+b.dataset.need];OB.step=3;obRender();if(OB.step===3&&!calm)setTimeout(()=>burst($("#ob .match")||ob,24),150)});
+ $("#obBack")?.addEventListener("click",()=>{OB.step--;obRender()});
+ $("#obGo")?.addEventListener("click",obFinish);
+ ($("#obBody .opt")||$("#obGo"))?.focus({preventScroll:true});
+}
+function obOpen(){OB.step=0;ob.classList.add("open");document.documentElement.style.overflow="hidden";obRender()}
+function obClose(){ob.classList.remove("open");document.documentElement.style.overflow="";store("hr_welcome","1")}
+function obFinish(){
+ const a=AGES.find(x=>x[0]===OB.age), k=obProg(), n=String(OB.need[2]||"");
+ age.value=a[1];setWorld(k==="exam"||k==="plus"?"plus":"learning");
+ bk.prog=k;$("#bAge").value=a[1];
+ if(["hh","cc","aa"].includes(k)){est.prog=k;renderEst();if(n&&!n.startsWith("exam"))bk.focus=new Set([n])}
+ if(n.startsWith("exam:")){ex=n.slice(5);$$(".pick").forEach(x=>x.setAttribute("aria-pressed",x.dataset.x===ex));fillScores();renderPlan()}
+ renderAge();renderBook();obClose();
+ ppOpen(k,{k,need:{id:OB.need[0],en:OB.need[1]},par:OB.who!=="student"});
+}
+$("#obSkip").onclick=obClose;
+$("#obLang").onclick=()=>{document.documentElement.lang=L()==="id"?"en":"id";store("lang",L());refresh();obRender()};
+$("#obAgain").onclick=obOpen;
+ob.addEventListener("keydown",e=>{if(e.key==="Escape")obClose()});
+
+/* program detail page */
+const pp=$("#pp");let ppK=null,ppFrom=null;
+const INC_L=[{id:"Laporan setiap sesi",en:"Daily session reports"},{id:"Laporan perkembangan tiap 3 bulan",en:"Tri-monthly progress report"},{id:"Biaya transport",en:"Transport fee"},{id:"Semua materi & alat belajar",en:"All materials & tools"}];
+const INC_P=[{id:"Laporan setiap sesi",en:"Daily session reports"},{id:"Tes penempatan",en:"Placement test"},{id:"Konsultasi akademik",en:"Academic consultation"},{id:"Sumber belajar digital",en:"Digital resources"},{id:"Laporan perkembangan tiap 3 bulan",en:"Tri-monthly progress report"},{id:"Biaya transport & materi",en:"Transport fee & materials"}];
+const WHY_L=[["📝",{id:"Laporan sesi",en:"Session reports"},{id:"Email singkat setelah setiap sesi.",en:"A quick email after every session."}],["📊",{id:"Assessment Week",en:"Assessment Week"},{id:"Gambaran perkembangan lengkap tiap 3 bulan.",en:"A full picture of progress every 3 months."}],["🛟",{id:"Tutor cadangan",en:"Backup tutor"},{id:"Sesi tetap jalan saat tutor berhalangan.",en:"Lessons keep going if the tutor can't make it."}],["🏅",{id:"Lencana prestasi",en:"Achievement badges"},{id:"Setiap keterampilan baru dirayakan.",en:"Every new skill gets celebrated."}]];
+const WHY_P=[["🧭",{id:"Pemetaan akademik",en:"Student academic mapping"},{id:"Tes penempatan, laporan untuk orang tua, konsultasi, dan webinar tips belajar.",en:"Placement test, reports for parents, consultations and tutor-led study webinars."}],["🎯",{id:"Prioritas persiapan ujian",en:"Exam preparation priority"},{id:"Jadwal fleksibel, simulasi tes, dan feedback terarah.",en:"Flexible schedules, mock tests and focused feedback."}],["📁",{id:"Akses sumber digital",en:"Digital resources access"},{id:"Folder online berisi lembar kerja dan panduan belajar yang terus diperbarui.",en:"An online folder of worksheets and study guides, updated regularly."}],["🔁",{id:"Garansi retake 50%",en:"50% off retake guarantee"},{id:"Target skor belum tercapai? Potongan 50% untuk siklus berikutnya.",en:"Missed your target score? 50% off your next cycle."},"exam"]];
+const FMTS=[["home",{id:"Privat",en:"Private"},{id:"Kunjungan rumah",en:"Home visit"}],["studyo",{id:"StudyO",en:"StudyO"},{id:"Di lokasi / walk-in",en:"On-site / walk-ins"},1],["online",{id:"Online",en:"Online"},{id:"via Google Meet",en:"via Google Meet"}]];
+const ps=x=>T({id:"per siswa",en:"per student"});
+function ppPkgs(p){
+ if(!PRICES.home[p.k]){
+  const m=L()==="id"?"Halo HomeRun+! Saya tertarik dengan Exam Support. Boleh minta info paket, jadwal, dan harganya?":"Hello HomeRun+! I'm interested in Exam Support. Could you share the packages, schedule and pricing?";
+  return `<div class="ent card"><div><span class="pill">${T({id:"Harga sesuai kebutuhan",en:"Pricing on request"})}</span><div class="tag">${T({id:"Hubungi admin",en:"Contact our admin"})}</div>
+   <p style="color:var(--muted);margin:0 0 14px">${T({id:"Kurikulum Exam Support sedang kami susun. Admin HomeRun+ akan membantu memilih paket, jadwal, dan harga sesuai target ujianmu.",en:"We're still building the Exam Support curriculum. Our HomeRun+ admin will help you pick a package, schedule and price that fit your exam goal."})}</p>
+   <a class="btn btn-wa" href="${wa(m,"plus")}" target="_blank" rel="noopener">${T({id:"Tanya harga lewat WhatsApp",en:"Ask for pricing on WhatsApp"})}</a></div>
+   <div><ul><li>${T({id:"Trial gratis 30–45 menit",en:"Free 30–45 minute trial"})}</li><li>${T({id:"Kunjungan rumah, StudyO, atau online",en:"Home visit, StudyO or online"})}</li><li>${T({id:"Personal 1-on-1 atau grup 2–4 siswa",en:"Personal 1-on-1 or groups of 2–4"})}</li><li>${T({id:"Paket 8 atau 12 sesi",en:"8 or 12 session packages"})}</li><li>${T({id:"Potongan 50% retake jika target belum tercapai",en:"50% off a retake if you miss your target"})}</li></ul>
+   <div class="pilot2" style="margin-top:14px"><b>${T({id:"Pilot TOEFL ITP & IELTS · 4 Januari 2027",en:"TOEFL ITP & IELTS pilot · 4 January 2027"})}</b><span style="font-size:.9rem;color:var(--ink)">${T({id:"Dipimpin Ms. Wulan, 3× seminggu di StudyO, kursi terbatas.",en:"Led by Ms. Wulan, 3× a week at StudyO, limited seats."})}</span><br><button type="button" class="btn btn-g" data-go="exam" style="margin-top:10px;min-height:42px;font-size:.88rem">${T({id:"Lihat pilot & rencanakan skor",en:"See the pilot & plan your score"})}</button></div></div></div>`;
+ }
+ const tr=`<div class="pk card"><div class="pkh"><b>Trial</b><small>${T({id:"Semua kelas",en:"All classes"})}</small></div><div class="pkt"><span></span><span class="tg p">Personal (1-on-1)</span><span class="tg g">${T({id:"Grup (2–4 siswa)",en:"Group (2–4 students)"})}</span><span></span><span class="v">${T({id:"GRATIS",en:"FREE"})}<small>30–45 ${T({id:"menit",en:"min"})}</small></span><span class="v">${T({id:"GRATIS",en:"FREE"})}<small>30–45 ${T({id:"menit",en:"min"})}</small></span></div></div>`;
+ return `<div class="pkg">${tr}${FMTS.map(([f,n,sub,nw])=>{const x=PRICES[f][p.k];if(!x)return"";const plans=[8,12].filter(k=>x["P"+k]);
+  return `<div class="pk card">${nw?`<span class="nw">NEW</span>`:""}<div class="pkh"><b>${T(n)}</b><small>${T(sub)}</small></div><div class="pkt"><span></span><span class="tg p">Personal (1-on-1)</span><span class="tg g">${T({id:"Grup (2–4 siswa)",en:"Group (2–4 students)"})}</span>
+  ${plans.map((k,i)=>`${i?"<hr>":""}<span class="pa">Plan ${k===8?"A":"B"}<small>${k} ${T({id:"sesi",en:"sessions"})}</small></span><span class="v">${rp(x["P"+k])}<small>${ps()}</small></span><span class="v">${rp(x["G"+k])}<small>${ps()}</small></span>`).join("")}</div></div>`}).join("")}</div>`;
+}
+function ppRender(){
+ const p=P.find(x=>x.k===ppK), plus=p.w==="plus";
+ if(W()!==p.w){setWorld(p.w,true)}
+ const a=+age.value;if(a<p.min||a>p.max){age.value=Math.min(p.max,Math.max(p.min,Math.round((p.min+p.max)/2)));renderAge()}
+ pp.style.setProperty("--c",p.c);
+ $("#ppSw").innerHTML=`<span class="sep">Learning</span>`+P.map((x,i)=>`${x.w==="plus"&&P[i-1].w!=="plus"?`<span class="sep">HomeRun+</span>`:""}<button type="button" role="tab" aria-selected="${x.k===p.k}" data-k="${x.k}" style="--c:${x.c}"><img src="images/mascot-${x.m}.svg" alt="">${x.n}</button>`).join("");
+ $$("#ppSw button").forEach(b=>b.onclick=()=>ppOpen(b.dataset.k,ppFrom));
+ $("#ppSw [aria-selected=true]")?.scrollIntoView({inline:"center",block:"nearest"});
+ const mt=ppFrom&&ppFrom.k===p.k?`<div class="ribbon">✨ ${ppFrom.par?T({id:"Cocok untuk anak Anda",en:"A match for your child"}):T({id:"Cocok untukmu",en:"Your match"})} · ${T({id:"Fokus",en:"Focus"})}: ${T(ppFrom.need)}</div><br>`:"";
+ const fact=(l,v)=>`<li><small>${T(l)}</small>${T(v)}</li>`;
+ const cur=p.cur.length>1?`<div class="curg">${p.cur.map(g=>`<div class="card"><h3>${T(g.h)}</h3><ul>${g.it.map(([t,d])=>`<li><b>${T(t)}</b><span>${T(d)}</span></li>`).join("")}</ul></div>`).join("")}</div>`
+  :`<div class="curg cur1"><div class="card"><ul>${p.cur[0].it.map(([t,d])=>`<li><b>${T(t)}</b><span>${T(d)}</span></li>`).join("")}</ul></div></div>`;
+ const others=P.filter(x=>x.k!==p.k).sort((x,y)=>(y.w===p.w)-(x.w===p.w));
+ $("#ppBody").innerHTML=`<header class="pph"><div class="ppw"><div>${mt}<span class="pill">${plus?"HomeRun+":"HomeRun Learning"}${p.isNew?" · "+T({id:"Baru",en:"New"}):""}</span>
+   <h1 id="ppT">${p.n}</h1><p class="d">${T(p.d)}</p>
+   <ul class="ppf">${fact({id:"Untuk",en:"For"},p.age)}${fact({id:"Fokus",en:"Focus"},p.focus)}${fact({id:"Bahasa",en:"Language"},p.lang)}${fact({id:"Durasi",en:"Session"},p.len)}</ul>
+   <p class="ppn">${T(p.suit)}${plus?" "+T({id:"Semua siswa mengikuti tes penempatan awal untuk menentukan levelnya.",en:"Every student takes an initial placement test to set their level."}):""}</p></div>
+   <img class="mas" src="images/mascot-${p.m==="champ"?"champ-cheer":p.m}.svg" alt="${p.mn}" data-hop></div></header>
+  <div class="ppw">
+   <section class="pps"><h2>${T({id:"Isi pelajaran",en:"Curriculum preview"})}</h2>${p.covers?`<div class="covers">${p.covers.map(c=>`<span class="pill">${T(c)}</span>`).join("")}</div>`:""}${cur}</section>
+   <section class="pps"><h2>${T({id:"Paket & biaya",en:"Packages & fees"})}</h2>${ppPkgs(p)}
+    <p class="inc"><b>${T({id:"Sudah termasuk:",en:"What's included:"})}</b> ${(plus?INC_P:INC_L).map(T).join(" · ")}</p></section>
+   <section class="pps"><h2>${plus?T({id:"Kenapa HomeRun+",en:"Why HomeRun+"}):T({id:"Kenapa HomeRun",en:"Why HomeRun"})}</h2><div class="why">${(plus?WHY_P:WHY_L).filter(w=>!w[3]||w[3]===p.k).map(([i,t,d])=>`<div class="card"><i>${i}</i><div><b>${T(t)}</b><span>${T(d)}</span></div></div>`).join("")}</div></section>
+   <section class="pps"><h2>${T({id:"Potongan harga",en:"Discounts"})}</h2><div class="disc"><div><b>15%</b>${T({id:"untuk setiap adik/kakak tambahan (minimal 1 hari sesi berurutan)",en:"off each additional sibling (at least one day of back-to-back sessions)"})}</div><div><b>Rp50.000</b>${T({id:"untuk Anda dan teman yang Anda ajak",en:"for you and the friend you refer"})}</div></div></section>
+   <section class="pps"><h2>${T({id:"Lihat program lainnya",en:"Explore other programs"})}</h2><div class="oth">${others.map(x=>`<button type="button" class="card" data-k="${x.k}" style="--c:${x.c}"><img src="images/mascot-${x.m}.svg" alt=""><b>${x.n}</b><small>${T(x.age)}</small><span class="wtag">${x.w==="plus"?"HomeRun+":"Learning"} · ${T({id:"Lihat detail →",en:"See details →"})}</span></button>`).join("")}</div></section>
+   <div class="ppend"><button type="button" class="btn btn-g" data-go="top">${T({id:"Lihat seluruh website",en:"Open the full website"})}</button></div>
+  </div>`;
+ $$("#ppBody .oth [data-k]").forEach(b=>b.onclick=()=>{ppOpen(b.dataset.k,ppFrom);pp.scrollTop=0});
+ $$("#ppBody [data-go]").forEach(b=>b.onclick=()=>ppClose(b.dataset.go));
+ $$("#ppBody [data-hop]").forEach(m=>m.onclick=()=>{m.classList.remove("jump");void m.offsetWidth;m.classList.add("jump")});
+ $("#ppBook").innerHTML=T({id:"Pesan trial gratis",en:"Book a free trial"});
+ $("#ppWa").innerHTML=p.k==="exam"?T({id:"Tanya harga",en:"Ask for pricing"}):"WhatsApp";
+ $("#ppWa").href=wa(L()==="id"?`Halo ${plus?"HomeRun+":"HomeRun"}! Saya tertarik dengan ${p.n}. Boleh minta info jadwal${p.k==="exam"?", harga,":""} dan kelas percobaan gratis?`:`Hello ${plus?"HomeRun+":"HomeRun"}! I'm interested in ${p.n}. Could you tell me about the schedule${p.k==="exam"?", pricing":""} and the free trial?`,p.w);
+}
+function ppOpen(k,from){const first=!pp.classList.contains("open");ppK=k;ppFrom=from||null;pp.classList.add("open");document.documentElement.style.overflow="hidden";ppRender();pp.scrollTop=0;try{history.replaceState(null,"","#p-"+k)}catch(e){}if(first)$("#ppX").focus({preventScroll:true})}
+function ppClose(to){pp.classList.remove("open");document.documentElement.style.overflow="";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ if(to)setTimeout(()=>{const el=to==="top"?null:document.getElementById(to);if(el)el.scrollIntoView({behavior:"auto"});else scrollTo(0,0)},40)}
+$("#ppX").onclick=()=>ppClose("top");
+$("#ppBook").onclick=()=>{bk.prog=ppK;renderBook();ppClose("trial")};
+pp.addEventListener("keydown",e=>{if(e.key==="Escape")ppClose()});
+$$("[data-pp]").forEach(b=>{if(!b.closest("#pgrid,#match"))b.onclick=()=>ppOpen(b.dataset.pp)});
+function updWax(){$$("[data-wax]").forEach(a=>a.href=wa(L()==="id"?"Halo HomeRun+! Saya ingin tahu harga dan jadwal Exam Support.":"Hello HomeRun+! I'd like to know the pricing and schedule for Exam Support.","plus"))}
+
 function refresh(){
- $$("[data-wa]").forEach(a=>a.href=wa(L()==="id"?"Halo HomeRun, saya ingin bertanya tentang program les.":"Hello HomeRun, I'd like to ask about your programs."));
+ updWa();updWax();if(pp.classList.contains("open"))ppRender();
  renderAge();renderPrograms();renderCmp();renderFmt();renderTutors();renderReviews();renderBadges();renderEst();renderBook();fillScores();renderPlan();lastP=-1;onScroll();
 }
 document.documentElement.lang=store("lang")||"id";
 const sw0=store("world")||"learning"; if(sw0==="plus")age.value=16;
 setWorld(sw0,true);
 refresh();
+addEventListener("hashchange",()=>{const k=(location.hash.match(/^#p-(\w+)$/)||[])[1];if(k&&P.some(p=>p.k===k)&&k!==ppK)ppOpen(k)});
+const hp=(location.hash.match(/^#p-(\w+)$/)||[])[1];
+if(hp&&P.some(p=>p.k===hp)){store("hr_welcome","1");ppOpen(hp)}
+else if(!store("hr_welcome"))obOpen();
 }
 </script>
 </body>
