@@ -598,7 +598,7 @@ body[data-world=plus] .ph{border-radius:10px}
  <span class="base"><i></i><span class="id">Base 2 · Kenali tutor</span><span class="en">2nd base · Meet the tutors</span></span>
  <h2><span class="id">Kenalan dengan tim tutor kami</span><span class="en">Meet our tutor team</span></h2>
  <p class="lead"><span class="id">Semua tutor dilatih langsung oleh Head Tutor sebelum mengajar.</span><span class="en">Every tutor is trained by a Head Tutor before teaching.</span></p>
- <div class="row" style="justify-content:space-between;margin-bottom:4px"><span class="note"><span class="id">20 tutor · geser untuk melihat semua</span><span class="en">20 tutors · swipe to see them all</span></span><div class="arrows"><button type="button" id="tPrev" aria-label="Previous">←</button><button type="button" id="tNext" aria-label="Next">→</button></div></div>
+ <div class="row" style="justify-content:space-between;margin-bottom:4px"><span class="note"><span class="wl"><span class="id">20 tutor · geser untuk melihat semua</span><span class="en">20 tutors · swipe to see them all</span></span><span class="wp"><span class="id">7 tutor HomeRun+ · geser untuk melihat semua</span><span class="en">7 HomeRun+ tutors · swipe to see them all</span></span></span><div class="arrows"><button type="button" id="tPrev" aria-label="Previous">←</button><button type="button" id="tNext" aria-label="Next">→</button></div></div>
  <div class="tgrid" id="tgrid" tabindex="0"></div>
 </div></section>
 
@@ -679,6 +679,22 @@ body[data-world=plus] .ft2 .art{border-radius:10px}
 </div></section>
 
 <style>
+.bsum{margin:-4px 0 14px;font-weight:600}
+.btop{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.bt{padding:16px}
+.bt h3{color:var(--ink);font-size:1.15rem;margin:0 0 12px}.bt h3 small{font:600 .75rem Poppins,sans-serif;color:var(--muted)}
+.bst{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);align-items:stretch}
+.ba{align-self:center;height:4px;background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 10px);position:relative;margin-top:-40px}
+.ba::after{content:"";position:absolute;right:-2px;top:-5px;border:7px solid transparent;border-left-color:var(--c);border-right:0}
+.bs{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;border:0;background:none;padding:2px;cursor:pointer;font:inherit;color:var(--ink);opacity:0;transform:translateY(14px) scale(.9)}
+.bt.in .bs{animation:bsin .5s cubic-bezier(.3,1.5,.5,1) var(--d) forwards}
+@keyframes bsin{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bs{opacity:1;transform:none}.bt.in .bs{animation:none}}
+.bs i{font-style:normal;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 1.35rem Poppins,sans-serif;color:#2A1440;background:color-mix(in srgb,var(--c) 45%,#fff);border:3px solid var(--c);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000);transition:transform .2s}
+.bs:hover i{transform:translateY(-3px) rotate(-6deg)}
+.bs.fin i{width:66px;height:66px;background:var(--c);font-size:1.6rem;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent),0 4px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.bs b{font-size:.8rem;margin-top:4px;line-height:1.15}.bs small{font-size:.68rem;color:var(--muted);font-weight:600}
+.bs span{font-size:.74rem;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .btabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding:4px 2px}
 .btabs button{flex:none;display:flex;align-items:center;gap:8px;border:var(--bw) solid var(--bc);background:var(--card);color:var(--ink);font:600 .92rem Poppins,sans-serif;padding:0 16px 0 6px;min-height:50px;border-radius:999px;cursor:pointer}
 .btabs button img{width:38px;height:42px}
@@ -721,14 +737,10 @@ body[data-world=plus] .jn i{border-radius:16px}
 <section class="band" id="badges"><div class="wrap">
  <span class="base"><i></i><span class="id">Base 3 · Perjalanan lencana</span><span class="en">3rd base · The badge journey</span></span>
  <h2><span class="id">Dari nol jadi juara</span><span class="en">From zero to hero</span></h2>
- <p class="lead"><span class="id">Dari keterampilan pertama sampai terakhir. Ketuk lencana untuk detailnya.</span><span class="en">From the first skill to the last. Tap a badge for details.</span></p>
+ <p class="lead"><span class="id">Lihat bagaimana anak berkembang dari lencana pertama sampai lencana terakhir di setiap topik. Ketuk lencana untuk detailnya.</span><span class="en">See how your child grows from the first badge to the final one in every topic. Tap a badge for details.</span></p>
  <div class="btabs" id="btabs"></div>
- <div class="grades" id="grades"></div>
- <div class="journey card" id="journey">
-  <div class="jctl"><button type="button" class="btn btn-p" id="jPlay"><span class="id">Putar perjalanan</span><span class="en">Play the journey</span></button><input type="range" id="jStep" min="0" value="0" aria-label="Journey step"><b id="jCount"></b></div>
-  <div class="jmap" id="jmap"><svg id="jsvg"></svg><div class="jnodes" id="jnodes"></div><img class="jmas" id="jmas" src="images/mascot-champ.svg" alt=""></div>
-  <div class="jdone"><span class="id">Semua lencana terbuka. Juara!</span><span class="en">Every badge unlocked. Hero!</span></div>
- </div>
+ <div class="bsum note" id="bsum"></div>
+ <div class="btop" id="btop"></div>
 </div></section>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bd" data-close></div><div class="pn"><div class="grab"></div><button class="x" type="button" data-close aria-label="Close">✕</button><div id="shBody"></div></div></div>
 
@@ -808,6 +820,8 @@ body[data-world=plus] .pl i{border-radius:10px}
 .bk .full{grid-column:1/-1}
 @media(max-width:600px){.bk .form{grid-template-columns:minmax(0,1fr)}}
 input[type=text],input[type=number],input[type=date],select{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px Poppins,sans-serif;padding:0 14px}
+textarea{width:100%;min-height:72px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px Poppins,sans-serif;padding:12px 14px;resize:vertical}
+body[data-world=plus] textarea{border-radius:8px}
 body[data-world=plus] input[type=text],body[data-world=plus] input[type=number],body[data-world=plus] input[type=date],body[data-world=plus] select{border-radius:8px}
 .err{color:#D32F2F;font-size:.8rem;margin-top:4px;display:none}
 .fld.bad .err{display:block}.fld.bad input,.fld.bad select{border-color:#D32F2F}
@@ -828,10 +842,10 @@ body[data-world=plus] input[type=text],body[data-world=plus] input[type=number],
  <h2 style="font-size:clamp(1.5rem,3.4vw,2.1rem)"><span class="id">Pesan kelas percobaan gratis</span><span class="en">Book a free trial class</span></h2>
  <div class="bk">
   <form class="form card" id="bkForm" novalidate>
-   <div class="fld"><label for="bName"><span class="id">Nama panggilan anak</span><span class="en">Child's first name</span></label><input type="text" id="bName" autocomplete="off"><div class="err"><span class="id">Mohon diisi</span><span class="en">Please fill this in</span></div></div>
+   <div class="fld"><label for="bName"><span class="id">Nama lengkap anak</span><span class="en">Child's full name</span></label><input type="text" id="bName" autocomplete="off"><div class="err"><span class="id">Mohon diisi</span><span class="en">Please fill this in</span></div></div>
    <div class="fld"><label for="bAge"><span class="id">Usia</span><span class="en">Age</span></label><input type="number" id="bAge" min="2" max="40" inputmode="numeric"><div class="err"><span class="id">Usia 2 tahun ke atas</span><span class="en">Age 2 or above</span></div></div>
    <div class="fld"><label for="bProg">Program</label><select id="bProg"></select></div>
-   <div class="fld"><label for="bArea"><span class="id">Area / kelurahan di Manado</span><span class="en">Area of Manado</span></label><input type="text" id="bArea" autocomplete="address-level3"><div class="err"><span class="id">Supaya kami bisa mencarikan tutor terdekat</span><span class="en">So we can find a tutor near you</span></div></div>
+   <div class="fld full"><label for="bArea"><span class="id">Alamat lengkap (untuk kunjungan rumah)</span><span class="en">Full home address (for home visits)</span></label><textarea id="bArea" rows="2" autocomplete="street-address" placeholder="Jl. ..., No. ..., kelurahan, kecamatan, patokan"></textarea><div class="err"><span class="id">Mohon isi alamat lengkap supaya kami bisa mencarikan tutor terdekat</span><span class="en">Please add your full address so we can find a tutor near you</span></div></div>
    <div class="fld full"><span><span class="id">Tempat belajar</span><span class="en">Where</span></span><div class="seg" id="bWhere"></div></div>
    <div class="fld full"><span><span class="id">Jenis kelas</span><span class="en">Class type</span></span><div class="seg" id="bType"></div></div>
    <div class="fld full" id="bDaysF"><span><span class="id">Hari yang cocok</span><span class="en">Days that suit you</span></span><div class="seg" id="bDays"></div><div class="err"><span class="id">Pilih minimal satu hari</span><span class="en">Pick at least one day</span></div></div>
@@ -918,7 +932,10 @@ body[data-world=plus] input[type=text],body[data-world=plus] input[type=number],
 .ft{position:relative;background:var(--accBg);color:#fff;padding:60px 0 calc(220px + env(safe-area-inset-bottom));transition:background .5s}
 body[data-world=plus] .ft{background:var(--inkP);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .ft .g{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.ft a{color:#fff}.ft h3{color:#fff}.ft p{opacity:.88;margin:0 0 6px}
+.ft a{color:#fff}
+.fmap{display:block;position:relative;border-radius:16px;overflow:hidden;margin:8px 0 12px;height:150px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
+.fmap iframe{width:100%;height:100%;border:0;pointer-events:none;filter:saturate(.9)}
+.fmap .fmb{position:absolute;left:8px;bottom:8px;background:#fff;color:#1C1631;font:600 .8rem Poppins,sans-serif;padding:5px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}.ft h3{color:#fff}.ft p{opacity:.88;margin:0 0 6px}
 .ftwave{position:absolute;top:-1px;left:0;width:100%;height:36px;display:none}
 body[data-world=learning] .ftwave{display:block}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.35)}
@@ -931,7 +948,7 @@ body[data-world=learning] .fab{border:3px solid var(--deep);animation:bob 3s eas
  <div class="wrap g">
  <div><h3>HomeRun Learning · HomeRun+</h3><p><span class="id">Les privat, pendampingan belajar dan persiapan tes di Manado sejak 2023.</span><span class="en">Tutoring, learning support and test prep in Manado since 2023.</span></p><p><a href="blog.html">Blog</a></p></div>
  <div><h3><span class="id">Hubungi kami</span><span class="en">Get in touch</span></h3><p><a data-wa target="_blank" rel="noopener"><span class="wl">WhatsApp +62 851 5643 4545</span><span class="wp">WhatsApp +62 851 6766 2554</span></a></p><p class="wl"><a href="https://instagram.com/homerunlearning.mdo" target="_blank" rel="noopener">Instagram @homerunlearning.mdo</a></p><p class="wp"><a href="https://instagram.com/homerunplus.mdo" target="_blank" rel="noopener">Instagram @homerunplus.mdo</a></p><p class="wp"><a href="mailto:plus@homerunedu.com">plus@homerunedu.com</a></p><p>Manado, Sulawesi Utara</p></div>
- <div><h3>HomeRun StudyO</h3><p><span class="id">Senin–Sabtu, 10.00–18.00</span><span class="en">Monday–Saturday, 10am–6pm</span></p><p><span class="id">Admin WhatsApp: setiap hari 06.30–23.00</span><span class="en">WhatsApp admin: daily 6:30am–11pm</span></p></div>
+ <div><h3>HomeRun StudyO</h3><p><a href="https://www.google.com/maps/search/?api=1&query=HomeRun%20StudyO%2C%20Lion%20Plaza%2C%20Manado" target="_blank" rel="noopener">📍 Lion Plaza, Manado</a></p><a class="fmap" href="https://www.google.com/maps/search/?api=1&query=HomeRun%20StudyO%2C%20Lion%20Plaza%2C%20Manado" target="_blank" rel="noopener" aria-label="Open HomeRun StudyO in Google Maps"><iframe src="https://maps.google.com/maps?q=HomeRun%20StudyO%2C%20Lion%20Plaza%2C%20Manado&z=16&output=embed" loading="lazy" tabindex="-1" title="HomeRun StudyO map"></iframe><span class="fmb"><span class="id">Buka di Google Maps ↗</span><span class="en">Open in Google Maps ↗</span></span></a><p><span class="id">Senin–Sabtu, 10.00–18.00</span><span class="en">Monday–Saturday, 10am–6pm</span></p><p><span class="id">Admin WhatsApp: setiap hari 06.30–23.00</span><span class="en">WhatsApp admin: daily 6:30am–11pm</span></p></div>
 </div></footer>
 <a class="fab" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
@@ -993,20 +1010,23 @@ const TUT=[
  ["Florene",["English Fluency"],2024],["Ester",["Social & Communication Skills"],2024],
  ["Christin",["Early Language & Vocabulary"],2024],["Tabita",["Primary to Advanced Math"],2024],["Jui",["Membaca B. Indonesia"],2025],
  ["Shinta",["English Reading"],2024],["Regina",["Basic Math Concepts"],2025],["Jill",["English Fluency"],2026],["Milka",["English Fluency"],2026],["Verent",["Primary to Advanced Math"],2026],["Sarah",[],2026],["Jessie",["Bilingual Reading"],2026],["Joen",["Basic Math Concepts","Membaca B. Indonesia","Fine Motor & Writing Skills"],2026],
- ["Merlina",["Social & Communication Skills","Fine Motor & Writing Skills"],2026],["Cinta",["English Fluency"],2026],["Gia",["Fine Motor & Writing Skills","Basic Math Concepts","Membaca B. Indonesia"],2026],["Jade",["English Reading","English Fluency"],2026]
+ ["Merlina",["Social & Communication Skills","Fine Motor & Writing Skills"],2026],["Cinta",["English Fluency"],2026],["Gia",["Fine Motor & Writing Skills","Basic Math Concepts","Membaca B. Indonesia"],2026],["Jade",["English Reading","English Fluency"],2026],
+ ["Elisabet",[],0,0,1]
 ];
+/* HomeRun+ tutor team (Elisabet: no Airtable data yet) */
+const PLUS_T=["Wulan","Resi","Tania","Florene","Verent","Cinta","Elisabet"];
 const REV=[
- {t:"Tania",d:"Jun 2024",id:"Ms Tania sangat friendly terhadap anak-anak. Anak saya sangat nyaman dan senang les dengan Ms Tania karena pembawaannya yang fun dan materi pembelajaran yang menarik.",en:"Ms Tania is very friendly with children. My child is comfortable and happy learning with her because she's fun and her lessons are interesting."},
  {t:"Ester",d:"Feb 2025",id:"HomeRun is the best!! Mulai dari pelayanannya, tutor-tutornya dan metode belajar yang fun sehingga anak tidak bosan.",en:"HomeRun is the best!! From the service to the tutors and the fun teaching methods, my child never gets bored."},
- {t:"Joen",d:"Okt 2026",id:"Sangat sabar dalam mengajar dan banyak ide supaya anak saya mau belajar. Selipan menggambar dan mewarnai sangat membantu anak saya tertarik untuk les.",en:"Very patient and full of ideas to get my child to learn. Adding drawing and colouring really helped my child enjoy lessons."},
- {t:"Tabita",d:"Des 2024",id:"Anak saya yang biasanya tidak suka belajar, kalau les ini dia begitu senang dan semangat untuk belajar.",en:"My child, who usually doesn't like studying, is so happy and excited to learn in these lessons."},
+ {t:"Wulan",d:"Agu 2024",id:"Tertata (ada reminder sebelum les, tepat waktu), durasi les kadang ditambahkan, anak fun belajar.",en:"Well organised (reminders before lessons, always on time), sometimes adds extra minutes, and my child has fun learning."},
  {t:"Florene",d:"Des 2025",id:"Tepat waktu, cepat berbaur dengan anak kami, dan tahu mencari cara agar pembelajaran jadi seru dan menyenangkan. Sangat membantu kami sebagai working mom.",en:"On time, quick to bond with our child, and knows how to make learning fun. A huge help for us as a working mum."},
- {t:"Jill",d:"Des 2026",id:"Anak saya sangat pemalu, tapi dia bisa enjoy banget belajar dengan Miss Jill.",en:"My child is very shy, but really enjoys learning with Miss Jill."},
- {t:"Sarah",d:"Mei 2026",id:"On time, focused, not much chit chat, able to ask child to focus while still maintaining friendliness and patience.",en:"On time, focused, not much chit chat, able to ask child to focus while still maintaining friendliness and patience."},
- {t:"Jui",d:"Des 2025",id:"Miss Jui sangat sabar menghadapi anak saya yang mood-nya selalu berubah, dan bisa membujuknya agar mau belajar lagi.",en:"Miss Jui is very patient with my child's changing moods, and can coax them back into learning."},
- {t:"Merlina",d:"Nov 2026",id:"Bisa sabar dalam mengajari anak saya dan tahu cara mengatasi saat anak mulai bosan.",en:"Patient in teaching my child and knows what to do when they start getting bored."},
+ {t:"Tabita",d:"Des 2024",id:"Anak saya yang biasanya tidak suka belajar, kalau les ini dia begitu senang dan semangat untuk belajar.",en:"My child, who usually doesn't like studying, is so happy and excited to learn in these lessons."},
  {t:"Resi",d:"Nov 2025",id:"Smart, attentive and caring. Sangat profesional.",en:"Smart, attentive and caring. Very professional."},
- {t:"Wulan",d:"Agu 2024",id:"Tertata (ada reminder sebelum les, tepat waktu), durasi les kadang ditambahkan, anak fun belajar.",en:"Well organised (reminders before lessons, always on time), sometimes adds extra minutes, and my child has fun learning."}
+ {t:"Sarah",d:"Mei 2026",id:"On time, focused, not much chit chat, able to ask child to focus while still maintaining friendliness and patience.",en:"On time, focused, not much chit chat, able to ask child to focus while still maintaining friendliness and patience."},
+ {t:"Joen",d:"Okt 2026",id:"Sangat sabar dalam mengajar dan banyak ide supaya anak saya mau belajar. Selipan menggambar dan mewarnai sangat membantu anak saya tertarik untuk les.",en:"Very patient and full of ideas to get my child to learn. Adding drawing and colouring really helped my child enjoy lessons."},
+ {t:"Merlina",d:"Nov 2026",id:"Bisa sabar dalam mengajari anak saya dan tahu cara mengatasi saat anak mulai bosan.",en:"Patient in teaching my child and knows what to do when they start getting bored."},
+ {t:"Tania",d:"Jun 2024",id:"Ms Tania sangat friendly terhadap anak-anak. Anak saya sangat nyaman dan senang les dengan Ms Tania karena pembawaannya yang fun dan materi pembelajaran yang menarik.",en:"Ms Tania is very friendly with children. My child is comfortable and happy learning with her because she's fun and her lessons are interesting."},
+ {t:"Jill",d:"Des 2026",id:"Anak saya sangat pemalu, tapi dia bisa enjoy banget belajar dengan Miss Jill.",en:"My child is very shy, but really enjoys learning with Miss Jill."},
+ {t:"Jui",d:"Des 2025",id:"Miss Jui sangat sabar menghadapi anak saya yang mood-nya selalu berubah, dan bisa membujuknya agar mau belajar lagi.",en:"Miss Jui is very patient with my child's changing moods, and can coax them back into learning."}
 ];
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1031,7 +1051,7 @@ function setWorld(w,quiet){
  $$(".sw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));
  $("#logoTxt").textContent=w==="plus"?"HomeRun+":"HomeRun Learning";
  if(!quiet)store("world",w);
- renderPrograms();renderGrow();updWa();
+ renderPrograms();renderGrow();updWa();try{renderTutors()}catch(e){}
  try{const pw=P.find(p=>p.k===est.prog).w;if(pw!==w){est.prog=w==="plus"?"plus":"cc";renderEst()}}catch(e){}
 }
 $$(".sw button").forEach(b=>b.onclick=()=>{setWorld(b.dataset.w);const a=+age.value;if(b.dataset.w==="plus"&&a<13)age.value=16;if(b.dataset.w==="learning"&&a>=13)age.value=5;renderAge()});
@@ -1113,8 +1133,9 @@ $$(".tog button").forEach(b=>b.onclick=()=>{fmt=b.dataset.f;est.fmt=fmt;fixEst()
 /* tutors (photos go in tutors/<name>.jpg; a letter shows until the photo is there) */
 const TC=["#FCD7F7","#FFE9A8","#C9F0D0","#CFE3FF","#E6D9FF","#FFD6C9"];
 function renderTutors(){
- $("#tgrid").innerHTML=TUT.map(([n,sp,yr,f],i)=>`<article class="tc card" style="--c:${TC[i%TC.length]}"><div class="ph"><b>${n[0]}</b><img src="images/tutor-${n.toLowerCase()}.jpg" alt="Ms. ${n}" loading="lazy" onerror="this.remove()"></div>
-  <h3>Ms. ${n}</h3>${f?`<div class="note">${T({id:"Pendiri HomeRun",en:"HomeRun founder"})}</div>`:""}<div class="sp">${sp.map(s=>`<span>${SPEC[s]?(L()==="id"?SPEC[s][0]:SPEC[s][1]):s}</span>`).join("")}</div><div class="yr">${T({id:"Bersama HomeRun sejak "+yr,en:"With HomeRun since "+yr})}</div></article>`).join("");
+ const TL=W()==="plus"?PLUS_T.map(n=>TUT.find(t=>t[0]===n)).filter(Boolean):TUT.filter(t=>!t[4]);
+ $("#tgrid").innerHTML=TL.map(([n,sp,yr,f],i)=>`<article class="tc card" style="--c:${TC[i%TC.length]}"><div class="ph"><b>${n[0]}</b><img src="images/tutor-${n.toLowerCase()}.jpg" alt="Ms. ${n}" loading="lazy" onerror="this.remove()"></div>
+  <h3>Ms. ${n}</h3>${f?`<div class="note">${T({id:"Pendiri HomeRun",en:"HomeRun founder"})}</div>`:""}<div class="sp">${sp.map(s=>`<span>${SPEC[s]?(L()==="id"?SPEC[s][0]:SPEC[s][1]):s}</span>`).join("")}</div>${yr?`<div class="yr">${T({id:"Bersama HomeRun sejak "+yr,en:"With HomeRun since "+yr})}</div>`:""}</article>`).join("");
 }
 
 /* reviews */
@@ -1129,55 +1150,33 @@ rvs.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("#rvNext").click();
 
 /* badge journey */
 const TOPIC={"Phonics":["Fonik","Phonics"],"Vocabulary":["Kosakata","Vocabulary"],"Numbers":["Angka","Numbers"],"Motoric":["Motorik","Motor skills"],"Reading":["English Reading","English reading"],"Membaca":["Membaca B. Indonesia","Indonesian reading"],"Math":["Matematika","Maths"],"Writing":["Menulis","Writing"],"Speaking":["Speaking","Speaking"],"Grammar":["Grammar","Grammar"],"Number Sense & Operations":["Bilangan","Number sense"],"Algebraic Thinking":["Aljabar","Algebra"],"Geometry & Spatial Sense":["Geometri","Geometry"],"Data Management & Probability":["Data & peluang","Data & probability"]};
-let bp="cc", grade=1, step=0, timer=null, seen=false, nodes=[];
+let bp="cc", grade=1;
 const tn=t=>TOPIC[t]?TOPIC[t][L()==="id"?0:1]:t;
-function buildNodes(){
- const list=[];BADGES[bp].forEach((t,ti)=>(t.lv||t.byGrade[grade]||[]).forEach(([lv,cr])=>list.push({ti,t:t.t,lv,cr,g:!!t.byGrade})));
- list.sort((a,b)=>a.lv-b.lv||a.ti-b.ti);
- return [{start:1},...list,{end:1}];
+function stops(t){
+ if(t.lv){const l=t.lv, m=l[Math.floor((l.length-1)/2)];return [[l[0],null],[m,null],[l[l.length-1],null]].filter((x,i,a)=>i===0||x[0]!==a[i-1][0])}
+ const g=Object.keys(t.byGrade).map(Number).sort((a,b)=>a-b), gf=g[0], gl=g[g.length-1], gm=g[Math.floor((g.length-1)/2)];
+ const L1=t.byGrade[gf], Lm=t.byGrade[gm], Ll=t.byGrade[gl];
+ return [[L1[0],gf],[Lm[Math.floor((Lm.length-1)/2)],gm],[Ll[Ll.length-1],gl]];
 }
-function cols(){const w=$("#jmap").clientWidth;return w>=900?6:w>=640?5:4}
+const STOPN=[{id:"Lencana pertama",en:"First badge"},{id:"Di tengah jalan",en:"Halfway there"},{id:"Lencana terakhir",en:"Final badge"}];
+let BSTOP=[];
 function renderBadges(){
  $("#btabs").innerHTML=P.filter(p=>p.m&&p.w==="learning").map(p=>`<button type="button" data-b="${p.k}" aria-pressed="${p.k===bp}"><img src="images/mascot-${p.m}.svg" alt="">${p.n}</button>`).join("");
- $$("#btabs button").forEach(b=>b.onclick=()=>{bp=b.dataset.b;renderBadges();play()});
- const p=P.find(x=>x.k===bp), hasG=BADGES[bp].some(t=>t.byGrade);
- $("#grades").innerHTML=hasG?`<span class="note" style="margin-right:4px">${T({id:"Matematika untuk kelas:",en:"Maths for grade:"})}</span>`+[1,2,3,4,5,6].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===grade}">${g}</button>`).join(""):"";
- $$("#grades button").forEach(b=>b.onclick=()=>{grade=+b.dataset.g;renderBadges();play()});
- $("#jmas").src=`images/mascot-${p.m}.svg`;
- nodes=buildNodes();
- const c=cols(), jn=$("#jnodes");jn.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;
- jn.innerHTML=nodes.map((n,i)=>{const r=Math.floor(i/c), k=i%c, col=r%2?c-k:k+1;
-  const lab=n.start?T({id:"Mulai",en:"Start"}):n.end?T({id:"Juara!",en:"Hero!"}):esc(tn(n.t));
-  return `<button type="button" class="jn${n.end?" end":""}" data-i="${i}" style="--c:${p.c};grid-row:${r+1};grid-column:${col}" ${n.start||n.end?'tabindex="-1"':""}><i>${n.start?"0":n.end?"★":n.lv}</i><span>${lab}</span></button>`}).join("");
- $$("#jnodes .jn").forEach(b=>b.onclick=()=>{const n=nodes[+b.dataset.i];if(!n.start&&!n.end)openBadge(n)});
- const sl=$("#jStep");sl.max=nodes.length-1;step=Math.min(step,nodes.length-1);
- requestAnimationFrame(()=>{drawPath();setStep(step)});
+ $$("#btabs button").forEach(b=>b.onclick=()=>{bp=b.dataset.b;renderBadges()});
+ const p=P.find(x=>x.k===bp), tops=BADGES[bp];
+ const total=tops.reduce((s,t)=>s+(t.lv?t.lv.length:Object.values(t.byGrade).reduce((a,x)=>a+x.length,0)),0);
+ $("#bsum").innerHTML=T({id:`${tops.length} topik · ${total} lencana untuk dikumpulkan di ${p.n}`,en:`${tops.length} topics · ${total} badges to collect in ${p.n}`});
+ BSTOP=[];
+ $("#btop").innerHTML=tops.map(t=>{const st=stops(t);
+  return `<div class="bt card" style="--c:${p.c}"><h3>${esc(tn(t.t))}${t.byGrade?` <small>${T({id:"Kelas 1–6",en:"Grades 1–6"})}</small>`:""}</h3><div class="bst">${st.map(([[lv,cr],g],i)=>{BSTOP.push({t:t.t,lv,cr,g});const fin=i===st.length-1;
+   return `${i?`<span class="ba" aria-hidden="true"></span>`:""}<button type="button" class="bs${fin?" fin":""}" data-s="${BSTOP.length-1}" style="--d:${i*.18}s"><i>${fin?"★":lv}</i><b>${T(STOPN[fin?2:i])}</b><small>${g?T({id:"Kelas "+g,en:"Grade "+g})+" · ":""}Level ${lv}</small><span>${esc(cr[0])}</span></button>`}).join("")}</div></div>`}).join("");
+ $$("#btop .bs").forEach(b=>b.onclick=()=>openBadge(BSTOP[+b.dataset.s]));
+ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.3});$$("#btop .bt").forEach(x=>io.observe(x))}else $$("#btop .bt").forEach(x=>x.classList.add("in"));
 }
-function centers(){const box=$("#jmap").getBoundingClientRect();return $$("#jnodes .jn i").map(e=>{const r=e.getBoundingClientRect();return [r.left-box.left+r.width/2,r.top-box.top+r.height/2]})}
-function pathD(pts){return pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ")}
-function drawPath(){const pts=centers(), p=P.find(x=>x.k===bp);
- $("#jsvg").innerHTML=`<path d="${pathD(pts)}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 16"/><path id="jprog" d="${pathD(pts.slice(0,step+1))}" fill="none" stroke="${p.c}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`}
-function setStep(k){
- step=k;const pts=centers();if(!pts.length)return;
- $$("#jnodes .jn").forEach((b,i)=>{b.classList.toggle("on",i<=k);b.classList.toggle("cur",i===k)});
- const pr=$("#jprog");if(pr)pr.setAttribute("d",pathD(pts.slice(0,k+1)));
- $("#jmas").style.transform=`translate(${pts[k][0]}px,${pts[k][1]}px)`;
- $("#jStep").value=k;const tot=nodes.length-2;
- $("#jCount").innerHTML=T({id:`${Math.min(k,tot)} / ${tot} lencana`,en:`${Math.min(k,tot)} / ${tot} badges`});
- const fin=k===nodes.length-1;$("#journey").classList.toggle("fin",fin);
-}
-function play(){clearInterval(timer);
- if(calm){setStep(nodes.length-1);return}
- setStep(0);let k=0;timer=setInterval(()=>{k++;setStep(k);if(k>=nodes.length-1){clearInterval(timer);burst($$("#jnodes .jn").pop(),30)}},Math.max(160,2600/nodes.length));
-}
-$("#jPlay").onclick=play;
-$("#jStep").oninput=e=>{clearInterval(timer);setStep(+e.target.value)};
-if("IntersectionObserver" in window){const jIO=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;play()}},{threshold:.35});jIO.observe($("#journey"))}else play();
-const jRO=new ResizeObserver(()=>{const c=cols();if(+$("#jnodes").style.gridTemplateColumns.match(/\d+/)?.[0]!==c)renderBadges();else{drawPath();setStep(step)}});jRO.observe($("#jmap"));
 const sheet=$("#sheet"); let lastFocus=null;
 function openBadge(n){
  const p=P.find(x=>x.k===bp);
- $("#shBody").innerHTML=`<div class="row" style="gap:10px;margin-bottom:6px"><span class="pill" style="background:${p.c};color:#2A1440">${p.n}</span><span class="pill">Level ${n.lv}</span>${n.g?`<span class="pill">${T({id:"Kelas "+grade,en:"Grade "+grade})}</span>`:""}</div>
+ $("#shBody").innerHTML=`<div class="row" style="gap:10px;margin-bottom:6px"><span class="pill" style="background:${p.c};color:#2A1440">${p.n}</span><span class="pill">Level ${n.lv}</span>${n.g?`<span class="pill">${T({id:"Kelas "+n.g,en:"Grade "+n.g})}</span>`:""}</div>
   <h3 id="shT">${esc(tn(n.t))} · Level ${n.lv}</h3><b>${T({id:"Yang harus ditunjukkan anak",en:"What the student must show"})}</b>
   <ul>${n.cr.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
   <p class="note">${T({id:"Tutor merekam video bukti, lalu lencana disetujui admin dan bisa dibagikan di Instagram.",en:"The tutor records video proof, then admin approves the badge and it can be shared on Instagram."})}</p>`;
@@ -1240,13 +1239,13 @@ function bookMsg(){
  const dayN=DAYS.filter(d=>bk.days.has(d[0])).map(d=>en?d[1]:d[0]).join(", ");
  const tm=TIMES.find(t=>t[0]===bk.time), fc=FOCUS.filter(f=>bk.focus.has(f[0])).map(f=>en?f[1]:f[0]).join(", ");
  const wh=tx(BW.find(x=>x[0]===bk.where)[1]), ty=tx(OPT.type.find(x=>x[0]===bk.type)[1]);
- return en?`Hello HomeRun! I'd like to book a free trial class.\n• Child: ${v("#bName")}, ${v("#bAge")} years old\n• Program: ${pn}\n• Where: ${wh} · ${ty}\n• Area: ${v("#bArea")}\n• Days: ${dayN} · ${tm[1]}\n${fc?`• Focus: ${fc}\n`:""}• Parent: ${v("#bParent")}${v("#bRef")?`\n• Referred by: ${v("#bRef")}`:""}`
-  :`Halo HomeRun! Saya ingin pesan kelas percobaan gratis.\n• Anak: ${v("#bName")}, ${v("#bAge")} tahun\n• Program: ${pn}\n• Tempat: ${wh} · ${ty}\n• Area: ${v("#bArea")}\n• Hari: ${dayN} · ${tm[0]}\n${fc?`• Fokus: ${fc}\n`:""}• Orang tua: ${v("#bParent")}${v("#bRef")?`\n• Diajak oleh: ${v("#bRef")}`:""}`;
+ return en?`Hello HomeRun! I'd like to book a free trial class.\n• Child: ${v("#bName")}, ${v("#bAge")} years old\n• Program: ${pn}\n• Where: ${wh} · ${ty}\n${v("#bArea")?`• Address: ${v("#bArea")}\n`:""}• Days: ${dayN} · ${tm[1]}\n${fc?`• Focus: ${fc}\n`:""}• Parent: ${v("#bParent")}${v("#bRef")?`\n• Referred by: ${v("#bRef")}`:""}`
+  :`Halo HomeRun! Saya ingin pesan kelas percobaan gratis.\n• Anak: ${v("#bName")}, ${v("#bAge")} tahun\n• Program: ${pn}\n• Tempat: ${wh} · ${ty}\n${v("#bArea")?`• Alamat: ${v("#bArea")}\n`:""}• Hari: ${dayN} · ${tm[0]}\n${fc?`• Fokus: ${fc}\n`:""}• Orang tua: ${v("#bParent")}${v("#bRef")?`\n• Diajak oleh: ${v("#bRef")}`:""}`;
 }
 $("#bkForm").addEventListener("submit",e=>{
  e.preventDefault();let ok=true;
  const need=[["#bName",x=>x.length>0],["#bAge",x=>+x>=2],["#bParent",x=>x.length>0]];
- if(bk.where!=="online")need.push(["#bArea",x=>x.length>0]);
+ if(bk.where==="home")need.push(["#bArea",x=>x.length>=10]);
  need.forEach(([id,f])=>{const good=f($(id).value.trim());$(id).closest(".fld").classList.toggle("bad",!good);if(!good)ok=false});
  if(!bk.days.size){$("#bDaysF").classList.add("bad");ok=false}
  if(!ok){$(".fld.bad input,.fld.bad button")?.focus();return}
