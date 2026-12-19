@@ -325,14 +325,14 @@ body[data-world=learning] .spark{opacity:0}
 <section class="hero" id="top">
  <div class="wrap">
   <div>
-   <span class="pill"><span class="id">Agensi les privat terbesar di Manado</span><span class="en">Manado's largest tutoring agency</span></span>
+   <span class="pill"><span class="wl"><span class="id">Agensi les privat anak terbesar di Manado!</span><span class="en">Manado's largest private tutoring agency for kids!</span></span><span class="wp"><span class="id">Agensi les privat terbesar di Manado</span><span class="en">Manado's largest tutoring agency</span></span></span>
    <h1 style="margin-top:14px">
-    <span class="wl"><span class="id">Belajar itu <span class="hl">seru!</span> Dari huruf pertama sampai juara kelas.</span><span class="en">Learning is <span class="hl">fun!</span> From first letters to top of the class.</span></span>
-    <span class="wp"><span class="id">Nilai lebih tinggi. Skor tes lebih kuat. <span class="hlp">Pintu kampus terbuka.</span></span><span class="en">Higher grades. Stronger scores. <span class="hlp">Open doors to university.</span></span></span>
+    <span class="wl">Home-based learning, <span class="hl">home-run results!</span></span>
+    <span class="wp">Bigger goals, <span class="hlp">home-run scores!</span></span>
    </h1>
    <p class="lead">
-    <span class="wl"><span class="id">Les untuk anak 2–12 tahun: di rumah, online, atau di HomeRun StudyO.</span><span class="en">Tutoring for ages 2–12: at home, online, or at HomeRun StudyO.</span></span>
-    <span class="wp"><span class="id">Bahasa Inggris, Matematika, dan persiapan TOEFL ITP / IELTS untuk SMP sampai kuliah.</span><span class="en">English, maths and TOEFL ITP / IELTS prep for middle school to university.</span></span>
+    <span class="wl"><span class="id">Les untuk anak 2–12 tahun di rumah, online, atau di HomeRun StudyO, dengan laporan setiap sesi.</span><span class="en">Tutoring for ages 2–12 at home, online or at HomeRun StudyO, with a report after every session.</span></span>
+    <span class="wp"><span class="id">Matematika, Bahasa Inggris, IELTS, TOEFL, dan tes masuk kuliah untuk SMP sampai kuliah.</span><span class="en">Maths, English, IELTS, TOEFL and university entrance prep for middle school to university.</span></span>
    </p>
    <div class="row">
     <a class="btn btn-p" href="#explore"><span class="wl"><span class="id">Ayo mulai lari!</span><span class="en">Let's start the run!</span></span><span class="wp"><span class="id">Temukan program yang tepat</span><span class="en">Find the right program</span></span></a>
@@ -1050,6 +1050,7 @@ function setWorld(w,quiet){
  document.body.dataset.world=w;
  $$(".sw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));
  $("#logoTxt").textContent=w==="plus"?"HomeRun+":"HomeRun Learning";
+ $(".logo .lm").src=w==="plus"?"images/logo-plus.png":"images/logo-mark.png";
  if(!quiet)store("world",w);
  renderPrograms();renderGrow();updWa();try{renderTutors()}catch(e){}
  try{const pw=P.find(p=>p.k===est.prog).w;if(pw!==w){est.prog=w==="plus"?"plus":"cc";renderEst()}}catch(e){}
@@ -1333,6 +1334,7 @@ function obRender(){
  ob.dataset.w=(a?!["hh","cc","aa"].includes(a[0]):OB.who==="student")?"plus":"learning";
  $("#obBar").style.width=(st/3*100)+"%";
  let h="";
+ $(".ob .top img").src=ob.dataset.w==="plus"?"images/logo-plus.png":"images/logo-mark.png";
  const crew=ob.dataset.w==="plus"?`<div class="crew"><img src="images/mascot-loocy.svg" alt=""><img src="images/mascot-maxe.svg" alt=""></div>`:`<div class="crew"><img src="images/mascot-hero.svg" alt=""><img src="images/mascot-champ.svg" alt=""><img src="images/mascot-ace.svg" alt=""></div>`;
  if(st===0){
   h=crew+`<h2 id="obQ">${T({id:"Halo! Siapa yang mau belajar?",en:"Hi! Who's this for?"})}</h2><p class="sub">${T({id:"3 pertanyaan singkat, kami carikan program yang pas.",en:"3 quick questions and we'll find the right program."})}</p>
