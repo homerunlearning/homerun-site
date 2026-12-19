@@ -116,9 +116,9 @@ body[data-world=plus] .bnav a{border-radius:8px}}
  <nav class="nav" aria-label="Menu">
   <a href="#programs">Program</a>
   <a href="#tutors">Tutor</a>
-  <a href="#badges" class="wl"><span class="id">Lencana</span><span class="en">Badges</span></a>
+  <a href="#reviews"><span class="id">Testimoni</span><span class="en">Reviews</span></a>
+  <a href="#features"><span class="id">Fitur</span><span class="en">Features</span></a>
   <a href="#price"><span class="id">Biaya</span><span class="en">Fees</span></a>
-  <a href="#exam">Exam Support</a>
   <a href="#trial" class="cta"><span class="id">Trial gratis</span><span class="en">Free trial</span></a>
  </nav>
  <button class="lang" id="lang" type="button" aria-label="Bahasa / Language">ID | EN</button>
@@ -1310,7 +1310,7 @@ function onScroll(){
  if(bi!==lastP){lastP=bi;renderMarks(p>=4?4:bi);$("#diaLbl").innerHTML=T(BASES[bi][1])}
  if(p>=4&&!cheered){cheered=true;const hr=$("#hr");hr.classList.add("on");burst(hr.firstElementChild,30);setTimeout(()=>hr.classList.remove("on"),2200)}
 }
-const spyIds=["explore","tutors","badges","exam","price","trial"];
+const spyIds=["explore","tutors","reviews","features","badges","exam","price","trial"];
 function spy(){const y=scrollY+innerHeight*.35;let cur="";for(const id of spyIds){const el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id}
  if(y<document.getElementById("explore").offsetTop)cur="";
  $$(".bnav a").forEach(a=>a.classList.toggle("on",a.dataset.sec===cur&&!a.classList.contains("cta")))}
